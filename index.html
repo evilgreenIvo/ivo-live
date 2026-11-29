@@ -1262,13 +1262,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 <script>
 /* The band follows the mouse on a computer: it tilts toward the pointer in 3D, rises and falls with it,
    and the words run faster to the side the mouse is on (backwards on the left). Only with a real mouse,
-   never with reduced motion; the frame loop stops as soon as the band settles. */
+   also with reduced motion on (it only moves with the person's own mouse; the words then stand still and
+   just slide a little with it). The frame loop stops as soon as the band settles. */
 (function () {
   var band = document.querySelector('.band');
   var track = band && band.querySelector('.track');
   if (!band || !track) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var anim = track.getAnimations ? track.getAnimations()[0] : null;
   var tx = 0, ty = 0, x = 0, y = 0, running = false;
   band.style.willChange = 'transform';
@@ -1279,6 +1279,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     y += (ty - y) * 0.22;
     band.style.transform = 'perspective(900px) translateY(' + (y * 34).toFixed(1) + 'px) rotate(' + (-2 + x * 4).toFixed(2) + 'deg) rotateX(' + (-y * 22).toFixed(2) + 'deg) rotateY(' + (x * 16).toFixed(2) + 'deg)';
     if (anim) anim.playbackRate = 1 + x * 3.5;
+    else track.style.transform = 'translateX(' + (-x * 12).toFixed(2) + '%)';
     if (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) requestAnimationFrame(frame);
     else running = false;
   }
