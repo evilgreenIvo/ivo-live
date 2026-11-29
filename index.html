@@ -391,7 +391,7 @@ footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
   width: calc(var(--sw) + var(--bz) * 2); height: calc(var(--sw) * 1122 / 540 + var(--bz) * 2); margin: 6px 0 96px; }
 @media (min-width: 980px) { .stage { --sw: 290px; --bz: 8px; --d: 17px; } }
 .phone { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform;
-  transform: translateY(calc(var(--fy, 0px) * (1 - var(--dk, 0)))) rotateX(calc(var(--rx, 6deg) * (1 - var(--dk, 0)))) rotateY(calc(var(--ry, -16deg) * (1 - var(--dk, 0)))) rotateZ(calc(var(--rz, 0deg) * (1 - var(--dk, 0)) - 90deg * var(--dk, 0))); }
+  transform: translateY(calc(var(--fy, 0px) * (1 - var(--dk, 0)))) rotateX(calc(var(--rx, 6deg) * (1 - var(--dk, 0)) + var(--mrx, 0deg) * var(--dk, 0))) rotateY(calc(var(--ry, -16deg) * (1 - var(--dk, 0)) + var(--mry, 0deg) * var(--dk, 0))) rotateZ(calc(var(--rz, 0deg) * (1 - var(--dk, 0)) - 90deg * var(--dk, 0))); }
 .face { position: absolute; inset: 0; border-radius: var(--R); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .front { transform: translateZ(calc(var(--d) / 2)); padding: var(--bz);
   background: linear-gradient(145deg, #3a3d44, #0d0e11 38%, #24262c 62%, #0b0c0e);
@@ -1514,6 +1514,18 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     if (moved < 6 && quick) toggle();
   });
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && goal === 1) run(0); });
+  // Big on the screen it still follows the mouse: it leans toward it in 3D, softly.
+  var mx = 0, my = 0, cx = 0, cyy = 0, lean = 0;
+  addEventListener('mousemove', function (e) {
+    mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2;
+    if (layer && !lean) lean = requestAnimationFrame(follow);
+  }, { passive: true });
+  function follow() {
+    cx += (mx - cx) * .1; cyy += (my - cyy) * .1;
+    phone.style.setProperty('--mry', (cx * 12).toFixed(2) + 'deg');
+    phone.style.setProperty('--mrx', (-cyy * 9).toFixed(2) + 'deg');
+    lean = layer && (Math.abs(mx - cx) > .002 || Math.abs(my - cyy) > .002) ? requestAnimationFrame(follow) : 0;
+  }
   addEventListener('resize', function () { if (layer && goal === 1) place(); });
 })();
 </script>
