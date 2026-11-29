@@ -1261,7 +1261,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 </script>
 <script>
 /* The band follows the mouse on a computer like a magnet: it is pulled up or down toward the pointer
-   (up to about 200 px), swings to point at it, leans toward it in 3D, and the words run faster to the
+   (up to about 100 px), swings to point at it, leans toward it in 3D, and the words run faster to the
    side the mouse is on (backwards on the left). Only with a real mouse; with reduced motion on, the words
    stand still and slide a little with it. The frame loop stops as soon as the band settles. */
 (function () {
@@ -1294,7 +1294,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     var dy = e.clientY - bandMiddle();
     var near = Math.max(0, 1 - Math.abs(dy) / (window.innerHeight * 0.9));
     // Pulled toward the mouse: strong close by, fading far away.
-    t.y = Math.max(-200, Math.min(200, dy * 0.7 * near));
+    t.y = Math.max(-100, Math.min(100, dy * 0.7 * near));
     // Swings to point at the mouse (more the farther it is to a side).
     t.a = Math.max(-9, Math.min(9, Math.atan2(dy * near, Math.abs(dx) + w * 0.35) * 57.3 * Math.sign(dx || 1)));
     t.x = Math.max(-1, Math.min(1, dx / (w / 2)));
