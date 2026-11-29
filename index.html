@@ -1260,38 +1260,48 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 })();
 </script>
 <script>
-/* The band follows the mouse on a computer: it tilts toward the pointer in 3D, rises and falls with it,
-   and the words run faster to the side the mouse is on (backwards on the left). Only with a real mouse,
-   also with reduced motion on (it only moves with the person's own mouse; the words then stand still and
-   just slide a little with it). The frame loop stops as soon as the band settles. */
+/* The band follows the mouse on a computer like a magnet: it is pulled up or down toward the pointer
+   (up to about 200 px), swings to point at it, leans toward it in 3D, and the words run faster to the
+   side the mouse is on (backwards on the left). Only with a real mouse; with reduced motion on, the words
+   stand still and slide a little with it. The frame loop stops as soon as the band settles. */
 (function () {
   var band = document.querySelector('.band');
   var track = band && band.querySelector('.track');
   if (!band || !track) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var anim = track.getAnimations ? track.getAnimations()[0] : null;
-  var tx = 0, ty = 0, x = 0, y = 0, running = false;
+  var t = { y: 0, a: 0, x: 0, ry: 0 }, c = { y: 0, a: 0, x: 0, ry: 0 }, running = false, home = null;
   band.style.willChange = 'transform';
-  // Wider than the screen, so its ends stay off the edges however it turns.
+  // Wider than the screen, so its ends stay off the edges however it swings.
   band.style.left = band.style.right = '-22%';
   function frame() {
-    x += (tx - x) * 0.22;
-    y += (ty - y) * 0.22;
-    band.style.transform = 'perspective(900px) translateY(' + (y * 34).toFixed(1) + 'px) rotate(' + (-2 + x * 4).toFixed(2) + 'deg) rotateX(' + (-y * 22).toFixed(2) + 'deg) rotateY(' + (x * 16).toFixed(2) + 'deg)';
-    if (anim) anim.playbackRate = 1 + x * 3.5;
-    else track.style.transform = 'translateX(' + (-x * 12).toFixed(2) + '%)';
-    if (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) requestAnimationFrame(frame);
-    else running = false;
+    var moving = false;
+    for (var k in t) { c[k] += (t[k] - c[k]) * 0.2; if (Math.abs(t[k] - c[k]) > 0.01) moving = true; }
+    band.style.transform = 'perspective(1000px) translateY(' + c.y.toFixed(1) + 'px) rotate(' + (-2 + c.a).toFixed(2) + 'deg) rotateY(' + c.ry.toFixed(2) + 'deg)';
+    if (anim) anim.playbackRate = 1 + c.x * 3.5;
+    else track.style.transform = 'translateX(' + (-c.x * 12).toFixed(2) + '%)';
+    if (moving) requestAnimationFrame(frame); else running = false;
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-  window.addEventListener('mousemove', function (e) {
+  function bandMiddle() {
+    // Where the band sits when nothing pulls it (its place in the page, read without the pull).
     var r = band.getBoundingClientRect();
-    tx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
-    // Up and down measured from the band itself: the closer the mouse, the stronger.
-    ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.45)));
+    return r.top + r.height / 2 - c.y;
+  }
+  window.addEventListener('mousemove', function (e) {
+    var w = window.innerWidth;
+    var dx = e.clientX - w / 2;
+    var dy = e.clientY - bandMiddle();
+    var near = Math.max(0, 1 - Math.abs(dy) / (window.innerHeight * 0.9));
+    // Pulled toward the mouse: strong close by, fading far away.
+    t.y = Math.max(-200, Math.min(200, dy * 0.7 * near));
+    // Swings to point at the mouse (more the farther it is to a side).
+    t.a = Math.max(-9, Math.min(9, Math.atan2(dy * near, Math.abs(dx) + w * 0.35) * 57.3 * Math.sign(dx || 1)));
+    t.x = Math.max(-1, Math.min(1, dx / (w / 2)));
+    t.ry = t.x * 14;
     kick();
   }, { passive: true });
-  document.addEventListener('mouseleave', function () { tx = 0; ty = 0; kick(); });
+  document.addEventListener('mouseleave', function () { t.y = 0; t.a = 0; t.x = 0; t.ry = 0; kick(); });
 })();
 </script>
 </body>
