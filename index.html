@@ -286,6 +286,25 @@ footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
   .rail nav { display: flex; flex-direction: column; gap: 36px; }
   .rail nav a, .rail .scroll { writing-mode: vertical-rl; transform: rotate(180deg); text-decoration: none; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); transition: color .3s; }
   .rail nav a:hover { color: var(--acid); }
+  /* Hover: a green glass capsule glides between the links on a spring (stretching while it travels), a laser
+     runs down the rail's edge beside it, and the word decodes itself in neon with a quick RGB glitch. */
+  .rail nav { position: relative; }
+  .rail nav a { position: relative; z-index: 1; transition: color .25s, letter-spacing .45s cubic-bezier(.2,.9,.2,1.2), text-shadow .3s; }
+  .rail nav a.on { color: var(--acid); letter-spacing: .44em; text-shadow: 0 0 8px rgba(57,255,106,.85), 0 0 24px rgba(57,255,106,.45); }
+  .rail nav a.glitch { animation: railRgb .32s steps(3) 1; }
+  @keyframes railRgb {
+    0% { text-shadow: 3px 0 #ff2a6d, -3px 0 #05d9e8; }
+    40% { text-shadow: -2px 0 #ff2a6d, 2px 0 #05d9e8, 0 0 10px rgba(57,255,106,.8); }
+    70% { text-shadow: 1px 0 #ff2a6d, -1px 0 #05d9e8, 0 0 14px rgba(57,255,106,.8); }
+    100% { text-shadow: 0 0 8px rgba(57,255,106,.85), 0 0 24px rgba(57,255,106,.45); }
+  }
+  .rail .hl { position: absolute; left: 50%; top: 0; width: 34px; margin-left: -17px; height: 0; border-radius: 17px; pointer-events: none; opacity: 0;
+    background: linear-gradient(180deg, rgba(57,255,106,.20), rgba(57,255,106,.04) 60%, rgba(57,255,106,.14));
+    border: 1px solid rgba(57,255,106,.6); box-shadow: 0 0 18px rgba(57,255,106,.35), inset 0 0 14px rgba(57,255,106,.2); transition: opacity .25s; }
+  .rail .hl::after { content: ""; position: absolute; left: 4px; right: 4px; top: 3px; height: 30%; border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.22), transparent); }
+  .rail .laser { position: absolute; right: -1px; top: 0; width: 2px; height: 0; pointer-events: none; opacity: 0; border-radius: 2px;
+    background: var(--acid); box-shadow: 0 0 10px var(--acid), 0 0 24px rgba(57,255,106,.6); transition: opacity .25s; }
+  .rail.hot .hl, .rail.hot .laser { opacity: 1; }
   .rail .scroll { font-size: 9px; color: #55585f; }
   .topbar .brand { visibility: hidden; }
   .bento { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
@@ -1325,6 +1344,70 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     kick();
   }, { passive: true });
   document.addEventListener('mouseleave', function () { t.y = 0; t.a = 0; t.x = 0; t.ry = 0; t.rate = 1; kick(); });
+})();
+</script>
+<script>
+/* The rail's hover: one glass capsule (and a laser on the rail's edge) glides to the link under the mouse
+   on a spring, stretching with its speed; the word decodes from random signs into itself, glitches in RGB
+   and leans a little toward the mouse. Only with a real mouse and without reduced motion (else: colour). */
+(function () {
+  var rail = document.querySelector('.rail'), nav = rail && rail.querySelector('nav');
+  if (!nav) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hl = document.createElement('i'); hl.className = 'hl'; nav.appendChild(hl);
+  var laser = document.createElement('i'); laser.className = 'laser'; rail.appendChild(laser);
+  var links = nav.querySelectorAll('a');
+  var SIGNS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/<>*+=';
+  var pos = 0, vel = 0, size = 0, target = 0, tsize = 0, run = false, first = true;
+  function spring() {
+    // A springy glide: quick, a small overshoot, and longer while it moves fast (the stretch).
+    var f = (target - pos) * 0.16; vel = (vel + f) * 0.72; pos += vel;
+    size += (tsize - size) * 0.25;
+    var stretch = Math.min(46, Math.abs(vel) * 2.2);
+    var h = size + stretch, top = pos - stretch / 2;
+    hl.style.transform = 'translateY(' + top.toFixed(1) + 'px)'; hl.style.height = h.toFixed(1) + 'px';
+    var nr = nav.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+    laser.style.transform = 'translateY(' + (top + nr.top - rr.top).toFixed(1) + 'px)'; laser.style.height = h.toFixed(1) + 'px';
+    if (Math.abs(target - pos) > 0.3 || Math.abs(vel) > 0.3 || Math.abs(tsize - size) > 0.3) requestAnimationFrame(spring); else run = false;
+  }
+  function decode(a) {
+    var word = a.dataset.t, start = performance.now(), dur = 420;
+    if (a._raf) cancelAnimationFrame(a._raf);
+    (function step(now) {
+      var p = Math.min(1, (now - start) / dur), done = Math.floor(p * word.length), out = '';
+      for (var i = 0; i < word.length; i++) out += i < done || word[i] === ' ' ? word[i] : SIGNS[(Math.random() * SIGNS.length) | 0];
+      a.textContent = out;
+      if (p < 1) a._raf = requestAnimationFrame(step); else { a.textContent = word; a._raf = 0; }
+    })(start);
+  }
+  // Each link keeps the room its word needs spread out, so the hover never pushes the others around.
+  links.forEach(function (a) {
+    var h = a.getBoundingClientRect().height;
+    a.style.height = Math.ceil(h * 1.25) + 'px'; a.style.textAlign = 'center';
+  });
+  nav.style.gap = '22px';
+  links.forEach(function (a) {
+    a.dataset.t = a.textContent; a.setAttribute('aria-label', a.textContent);
+    a.addEventListener('mouseenter', function () {
+      var nr = nav.getBoundingClientRect(), r = a.getBoundingClientRect();
+      target = r.top - nr.top - 8; tsize = r.height + 16;
+      if (first) { pos = target; size = tsize; first = false; }
+      rail.classList.add('hot');
+      links.forEach(function (o) { if (o !== a) o.classList.remove('on'); });
+      a.classList.add('on'); a.classList.remove('glitch'); void a.offsetWidth; a.classList.add('glitch');
+      decode(a);
+      if (!run) { run = true; requestAnimationFrame(spring); }
+    });
+    a.addEventListener('mousemove', function (e) {
+      // Leans toward the mouse (the link is turned 180°, so the pull is turned too).
+      var r = a.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) * 0.35, dy = (e.clientY - (r.top + r.height / 2)) * 0.12;
+      a.style.transform = 'rotate(180deg) translate(' + (-dx).toFixed(1) + 'px,' + (-dy).toFixed(1) + 'px)';
+    });
+    a.addEventListener('mouseleave', function () { a.style.transform = ''; a.classList.remove('on'); });
+  });
+  nav.addEventListener('mouseleave', function () { rail.classList.remove('hot'); first = true; });
 })();
 </script>
 </body>
