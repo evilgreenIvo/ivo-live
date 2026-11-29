@@ -1458,11 +1458,33 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
   var stage = document.getElementById('stage'), phone = document.getElementById('phone');
   var screen = phone && phone.querySelector('.screen');
   if (!stage || !screen) return;
-  var k = 0, goal = 0, from = 0, t0 = 0, dur = 1000, raf = 0, holder = null, back = null, layer = null, box = null, down = null;
+  var k = 0, goal = 0, from = 0, t0 = 0, dur = 1000, raf = 0, holder = null, back = null, layer = null, box = null, down = null, big = false;
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function scaleNow() { return Math.min(innerWidth * .92 / box.height, innerHeight * .86 / box.width); }
+  // Stretching the small phone blurs it: once it's there, it is laid out at its real big size instead
+  // (sharp, also while it leans), and goes back to the stretched small one just before turning back.
+  function grow() {
+    var s = scaleNow(), cs = getComputedStyle(stage);
+    ['--sw', '--bz', '--d', '--R'].forEach(function (v) { stage.style.setProperty(v, (parseFloat(cs.getPropertyValue(v)) * s).toFixed(2) + 'px'); });
+    stage.style.perspective = (1700 * s).toFixed(0) + 'px';
+    stage.style.transform = 'none';
+    stage.style.left = (innerWidth / 2 - box.width * s / 2).toFixed(1) + 'px';
+    stage.style.top = (innerHeight / 2 - box.height * s / 2).toFixed(1) + 'px';
+    big = true;
+    dispatchEvent(new Event('resize'));
+  }
+  function shrink() {
+    ['--sw', '--bz', '--d', '--R'].forEach(function (v) { stage.style.removeProperty(v); });
+    stage.style.perspective = '';
+    stage.style.left = box.left + 'px'; stage.style.top = box.top + 'px';
+    big = false;
+    place();
+    dispatchEvent(new Event('resize'));
+  }
   function place() {
+    if (big) return;
     var W = box.width, H = box.height, vw = innerWidth, vh = innerHeight;
-    var s = Math.min(vw * .92 / H, vh * .86 / W);
+    var s = scaleNow();
     var dx = vw / 2 - (box.left + W / 2), dy = vh / 2 - (box.top + H / 2);
     layer.style.transform = 'translate(' + (dx * k).toFixed(1) + 'px,' + (dy * k).toFixed(1) + 'px) scale(' + (1 + (s - 1) * k).toFixed(4) + ')';
     phone.style.setProperty('--dk', k.toFixed(4));
@@ -1475,7 +1497,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     place();
     if (p < 1) { raf = requestAnimationFrame(step); return; }
     raf = 0;
-    if (goal === 0) close2();
+    if (goal === 0) close2(); else if (!big) grow();
   }
   function open() {
     if (!layer) {
@@ -1503,7 +1525,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     screen.classList.remove('dexon');
     document.documentElement.style.overflow = '';
   }
-  function run(g) { goal = g; from = k; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(step); }
+  function run(g) { if (big && g === 0) shrink(); goal = g; from = k; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(step); }
   function toggle() { if (goal === 1) run(0); else open(); }
   // A click is a press that barely moved and didn't last (a drag still turns the phone).
   stage.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
@@ -1526,7 +1548,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     phone.style.setProperty('--mrx', (-cyy * 9).toFixed(2) + 'deg');
     lean = layer && (Math.abs(mx - cx) > .002 || Math.abs(my - cyy) > .002) ? requestAnimationFrame(follow) : 0;
   }
-  addEventListener('resize', function () { if (layer && goal === 1) place(); });
+  addEventListener('resize', function (e) { if (!e.isTrusted || !layer || goal !== 1) return; if (big) { shrink(); grow(); } else place(); });
 })();
 </script>
 </body>
