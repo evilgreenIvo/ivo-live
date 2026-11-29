@@ -140,7 +140,7 @@ img, video { max-width: 100%; height: auto; display: block; }
 .btn-dark:hover { background: #000; color: var(--acid); }
 
 /* ---------- tilted neon band ---------- */
-.band-zone { position: relative; z-index: 3; height: 0; }
+.band-zone { position: relative; z-index: 3; height: 0; overflow-x: clip; overflow-y: visible; }
 .band {
   position: absolute; left: -6%; right: -6%; top: -64px; white-space: nowrap; overflow: hidden;
   background: var(--acid); transform: rotate(-3deg); border-block: 2px solid #000;
@@ -1257,6 +1257,40 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
       scrollTo({ top: top + span * (k + .5) / n, behavior: 'smooth' });
     });
   });
+})();
+</script>
+<script>
+/* The band follows the mouse on a computer: it tilts toward the pointer in 3D, rises and falls with it,
+   and the words run faster to the side the mouse is on (backwards on the left). Only with a real mouse,
+   never with reduced motion; the frame loop stops as soon as the band settles. */
+(function () {
+  var band = document.querySelector('.band');
+  var track = band && band.querySelector('.track');
+  if (!band || !track) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var anim = track.getAnimations ? track.getAnimations()[0] : null;
+  var tx = 0, ty = 0, x = 0, y = 0, running = false;
+  band.style.willChange = 'transform';
+  // Wider than the screen, so its ends stay off the edges however it turns.
+  band.style.left = band.style.right = '-22%';
+  function frame() {
+    x += (tx - x) * 0.22;
+    y += (ty - y) * 0.22;
+    band.style.transform = 'perspective(900px) translateY(' + (y * 34).toFixed(1) + 'px) rotate(' + (-2 + x * 4).toFixed(2) + 'deg) rotateX(' + (-y * 22).toFixed(2) + 'deg) rotateY(' + (x * 16).toFixed(2) + 'deg)';
+    if (anim) anim.playbackRate = 1 + x * 3.5;
+    if (Math.abs(tx - x) > 0.001 || Math.abs(ty - y) > 0.001) requestAnimationFrame(frame);
+    else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  window.addEventListener('mousemove', function (e) {
+    var r = band.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, (e.clientX / window.innerWidth) * 2 - 1));
+    // Up and down measured from the band itself: the closer the mouse, the stronger.
+    ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.45)));
+    kick();
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { tx = 0; ty = 0; kick(); });
 })();
 </script>
 </body>
