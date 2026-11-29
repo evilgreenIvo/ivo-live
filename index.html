@@ -397,26 +397,30 @@ footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
   background: linear-gradient(145deg, #3a3d44, #0d0e11 38%, #24262c 62%, #0b0c0e);
   box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), inset 0 0 0 3px #050506; }
 .screen { position: relative; width: 100%; height: 100%; border-radius: 19px; overflow: hidden; background: #000; }
+.screen { --acc: #00E27A; }
+/* The app's main screen in each theme (Aero on), one over the other: the visible one changes every 5 s. */
 .screen > img { display: block; width: 100%; height: 100%; }
-.game { position: absolute; left: 3.7%; top: 13.65%; width: 92.6%; height: 24.7%; border-radius: 3px; }
-.cam-tile { position: absolute; left: 70.5%; top: 29.4%; width: 25%; height: 8.4%; border-radius: 3px; overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 120%, #1a5e3a, #062014 70%); border: 1px solid rgba(57,255,106,.7); }
+.screen > img.th { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.screen > img.th.on { opacity: 1; }
+.game { position: absolute; left: 3.33%; top: 14.44%; width: 93.33%; height: 25.18%; border-radius: 3px; }
+.cam-tile { position: absolute; left: 68.8%; top: 31.86%; width: 26.11%; height: 7.04%; border-radius: 3px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, var(--acc) 40%, #062014), #062014 70%); border: 1px solid color-mix(in srgb, var(--acc) 75%, transparent); transition: background .9s, border-color .9s; }
 .cam-tile i { position: absolute; left: 50%; bottom: -10%; width: 46%; aspect-ratio: 1; transform: translateX(-50%);
   border-radius: 50% 50% 40% 40%; background: radial-gradient(circle at 50% 30%, #d9b18c 0 24%, transparent 25%), radial-gradient(ellipse at 50% 100%, #39FF6A 0 60%, transparent 61%);
   animation: talk 1.9s ease-in-out infinite; }
 @keyframes talk { 50% { transform: translateX(-50%) translateY(-3%) scale(1.03); } }
-.chatfx { position: absolute; left: 5%; top: 24.5%; width: 52%; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
+.chatfx { position: absolute; left: 5%; top: 25.5%; width: 52%; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
 .chatfx span { font: 700 7.2px/1.25 var(--body); color: #fff; background: rgba(0,0,0,.55); padding: 2px 4px; border-radius: 3px;
   width: fit-content; max-width: 100%; animation: pop .35s cubic-bezier(.2,1.4,.4,1) both; }
 .chatfx span b { margin-right: 3px; }
 @keyframes pop { from { opacity: 0; transform: translateY(4px) scale(.9); } }
-.onair { position: absolute; left: 50.3%; top: 2.35%; width: 15.4%; height: 2.9%; display: flex; align-items: center; justify-content: center; gap: 3px;
+.onair { position: absolute; left: 37.04%; top: 2.54%; width: 14.81%; height: 3.12%; display: flex; align-items: center; justify-content: center; gap: 3px;
   border-radius: 99px; background: #ff2d3d; color: #fff; font: 800 6.6px var(--body); letter-spacing: .06em; box-shadow: 0 0 12px rgba(255,45,61,.7); }
 .onair i, .rec i { width: 4px; height: 4px; border-radius: 50%; background: #fff; animation: blink 1.2s ease-in-out infinite; }
-.rec { position: absolute; left: 52.4%; top: 92.45%; width: 42.2%; height: 5.9%; display: flex; align-items: center; justify-content: center; gap: 6px;
-  border-radius: 12px; background: #2a0b0e; border: 1.5px solid #ff4d5a; box-shadow: 0 0 14px rgba(255,77,90,.55); color: #fff; font: 800 11px var(--body); letter-spacing: .04em; }
+.rec { position: absolute; left: 52.41%; top: 91.49%; width: 40.74%; height: 5.7%; display: flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 99px; background: #2a0b0e; border: 1.5px solid #ff4d5a; box-shadow: 0 0 14px rgba(255,77,90,.55); color: #fff; font: 800 11px var(--body); letter-spacing: .04em; }
 .rec i { width: 8px; height: 8px; border-radius: 2px; background: #ff4d5a; animation: none; }
-.tx { position: absolute; left: 3.9%; top: 92.45%; width: 43.9%; height: 5.9%; border-radius: 12px; box-shadow: 0 0 0 1.5px #39FF6A, 0 0 18px rgba(57,255,106,.6); pointer-events: none; }
+.tx { position: absolute; left: 6.76%; top: 91.49%; width: 40.93%; height: 5.7%; border-radius: 99px; box-shadow: 0 0 0 1.5px var(--acc), 0 0 18px color-mix(in srgb, var(--acc) 60%, transparent); pointer-events: none; transition: box-shadow .9s; }
 .sheen { position: absolute; inset: -20%; pointer-events: none; mix-blend-mode: screen;
   background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.13) 46%, rgba(255,255,255,.04) 52%, transparent 60%);
   transform: translateX(var(--sx, 0%)); }
@@ -713,7 +717,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
       <div class="phone" id="phone">
         <div class="face front">
           <div class="screen">
-            <img src="/docs/tela-principal.png" alt="" width="540" height="1122" decoding="async">
+            <img class="th on" src="/docs/temas/verde.webp" data-acc="#00E27A" alt="" width="540" height="1122" decoding="async">
+            <img class="th" src="/docs/temas/roxo.webp" data-acc="#A855F7" alt="" width="540" height="1122" decoding="async">
+            <img class="th" src="/docs/temas/laranja.webp" data-acc="#FF8A1F" alt="" width="540" height="1122" decoding="async">
+            <img class="th" src="/docs/temas/azul.webp" data-acc="#2F7BFF" alt="" width="540" height="1122" decoding="async">
+            <img class="th" src="/docs/temas/amarelo.webp" data-acc="#FFD60A" alt="" width="540" height="1122" decoding="async">
+            <img class="th" src="/docs/temas/obs.webp" data-acc="#E6E6E6" alt="" width="540" height="1122" decoding="async">
+            <img class="th" src="/docs/temas/por-do-sol.webp" data-acc="#FF2E88" alt="" width="540" height="1122" decoding="async">
             <canvas class="game" id="game" aria-hidden="true"></canvas>
             <div class="cam-tile" aria-hidden="true"><i></i></div>
             <div class="chatfx" id="chatfx" aria-hidden="true"></div>
@@ -1408,6 +1418,24 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     a.addEventListener('mouseleave', function () { a.style.transform = ''; a.classList.remove('on'); });
   });
   nav.addEventListener('mouseleave', function () { rail.classList.remove('hot'); first = true; });
+})();
+</script>
+<script>
+/* The phone's screen shows the app in each of its themes (Aero on), a new one every 5 s with a soft fade;
+   the live preview, the camera tile and the Transmitir glow take the theme's colour. Paused while the tab
+   is hidden; with reduced motion asked for, it stays on the first theme. */
+(function () {
+  var screen = document.querySelector('#phone .screen');
+  var shots = screen ? screen.querySelectorAll('img.th') : [];
+  if (shots.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    shots[i].classList.remove('on');
+    i = (i + 1) % shots.length;
+    shots[i].classList.add('on');
+    screen.style.setProperty('--acc', shots[i].dataset.acc);
+  }, 5000);
 })();
 </script>
 </body>
