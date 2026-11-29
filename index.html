@@ -146,7 +146,7 @@ img, video { max-width: 100%; height: auto; display: block; }
   background: var(--acid); transform: rotate(-3deg); border-block: 2px solid #000;
   box-shadow: 0 0 40px rgba(57,255,106,.35);
 }
-.band .track { display: inline-flex; align-items: center; gap: 28px; padding: 10px 28px 10px 0; animation: slide 26s linear infinite; }
+.band .track { display: inline-flex; align-items: center; gap: 28px; padding: 10px 28px 10px 0; animation: slide 78s linear infinite; }
 .band b, .band em { font-family: var(--display); font-weight: 800; font-style: normal; text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(1.5rem, 6.6vw, 3rem); line-height: 1; }
 .band b { color: #000; }
 .band em { color: transparent; -webkit-text-stroke: 1.4px #000; }
@@ -725,8 +725,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 
 <div class="band-zone" aria-hidden="true">
   <div class="band"><div class="track">
-    <em>Estúdio de live</em><b>IVO LIVE</b><em>Sem PC</em><b>Chat na tela</b><em>Grave e transmita</em><b>Speedrun</b>
-    <em>Estúdio de live</em><b>IVO LIVE</b><em>Sem PC</em><b>Chat na tela</b><em>Grave e transmita</em><b>Speedrun</b>
+    <em>Estúdio de live</em><b>IVO LIVE</b><em>Sem PC</em><b>Chat na tela</b><em>Live deitada e em pé</em><b>Avatar que fala</b><em>IA tira o ruído</em><b>Controle remoto</b><em>Stream Deck do OBS</em><b>Câmera no OBS</b><em>Transições</em><b>Cenas e fontes</b><em>Mixer de som</em><b>Modo DeX</b><em>Speedrun</em><b>Narrador do chat</b><em>Grave e transmita</em><b>Curva 3D</b>
+    <em>Estúdio de live</em><b>IVO LIVE</b><em>Sem PC</em><b>Chat na tela</b><em>Live deitada e em pé</em><b>Avatar que fala</b><em>IA tira o ruído</em><b>Controle remoto</b><em>Stream Deck do OBS</em><b>Câmera no OBS</b><em>Transições</em><b>Cenas e fontes</b><em>Mixer de som</em><b>Modo DeX</b><em>Speedrun</em><b>Narrador do chat</b><em>Grave e transmita</em><b>Curva 3D</b>
   </div></div>
 </div>
 
@@ -1260,48 +1260,71 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 })();
 </script>
 <script>
-/* The band follows the mouse on a computer like a magnet: it is pulled up or down toward the pointer
-   (up to about 15 px), swings to point at it, leans toward it in 3D, and the words run faster to the
-   side the mouse is on (backwards on the left). Only with a real mouse; with reduced motion on, the words
-   stand still and slide a little with it. The frame loop stops as soon as the band settles. */
+/* The band follows the mouse on a computer like a magnet: pulled up or down toward the pointer (15 px at
+   most), it swings to point at it but never up into the phone, leans toward it in 3D, and the words speed
+   up toward the screen's sides (backwards on the left), easing back down as the mouse returns to the
+   middle. Only with a real mouse; with reduced motion on, the words stand still and slide a little with
+   it. The frame loop stops as soon as the band settles. */
 (function () {
   var band = document.querySelector('.band');
   var track = band && band.querySelector('.track');
   if (!band || !track) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var phone = document.getElementById('phone');
   var anim = track.getAnimations ? track.getAnimations()[0] : null;
-  var t = { y: 0, a: 0, x: 0, ry: 0 }, c = { y: 0, a: 0, x: 0, ry: 0 }, running = false, home = null;
+  var t = { y: 0, a: 0, x: 0, ry: 0, rate: 1 }, c = { y: 0, a: 0, x: 0, ry: 0, rate: 1 }, running = false;
   band.style.willChange = 'transform';
   // Wider than the screen, so its ends stay off the edges however it swings.
   band.style.left = band.style.right = '-22%';
   function frame() {
     var moving = false;
-    for (var k in t) { c[k] += (t[k] - c[k]) * 0.2; if (Math.abs(t[k] - c[k]) > 0.01) moving = true; }
+    for (var k in t) {
+      // The words' speed eases slowly (a glide down when the mouse comes back to the middle).
+      c[k] += (t[k] - c[k]) * (k === 'rate' ? 0.045 : 0.2);
+      if (Math.abs(t[k] - c[k]) > 0.01) moving = true;
+    }
     band.style.transform = 'perspective(1000px) translateY(' + c.y.toFixed(1) + 'px) rotate(' + (-2 + c.a).toFixed(2) + 'deg) rotateY(' + c.ry.toFixed(2) + 'deg)';
-    if (anim) anim.playbackRate = 1 + c.x * 3.5;
+    if (anim) anim.playbackRate = c.rate;
     else track.style.transform = 'translateX(' + (-c.x * 12).toFixed(2) + '%)';
     if (moving) requestAnimationFrame(frame); else running = false;
   }
   function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
-  function bandMiddle() {
-    // Where the band sits when nothing pulls it (its place in the page, read without the pull).
-    var r = band.getBoundingClientRect();
-    return r.top + r.height / 2 - c.y;
+  // The band's own box (before its transform), in the window.
+  function box() {
+    var z = band.parentNode.getBoundingClientRect();
+    var w = band.offsetWidth, h = band.offsetHeight;
+    var l = z.left + band.offsetLeft, top = z.top + band.offsetTop;
+    return { cx: l + w / 2, cy: top + h / 2, h: h };
+  }
+  // The most the band may turn up on the phone's side: its top edge stays under the phone.
+  function lowestTurn(b, lift) {
+    if (!phone) return -90;
+    var p = phone.getBoundingClientRect();
+    if (!p.width) return -90;
+    var x = p.right, d = x - b.cx;
+    if (d <= 0) return -90;
+    var room = (p.bottom + 6) - (b.cy + lift - b.h / 2);
+    return Math.atan(room / d) * 57.3;
   }
   window.addEventListener('mousemove', function (e) {
     var w = window.innerWidth;
+    var b = box();
     var dx = e.clientX - w / 2;
-    var dy = e.clientY - bandMiddle();
+    var dy = e.clientY - b.cy;
     var near = Math.max(0, 1 - Math.abs(dy) / (window.innerHeight * 0.9));
-    // Pulled toward the mouse: strong close by, fading far away.
     t.y = Math.max(-15, Math.min(15, dy * 0.7 * near));
-    // Swings to point at the mouse (more the farther it is to a side).
-    t.a = Math.max(-9, Math.min(9, Math.atan2(dy * near, Math.abs(dx) + w * 0.35) * 57.3 * Math.sign(dx || 1)));
+    var a = Math.max(-9, Math.min(9, Math.atan2(dy * near, Math.abs(dx) + w * 0.35) * 57.3 * Math.sign(dx || 1)));
+    // Turning up toward the phone stops at its bottom edge (it may still be turned less than at rest).
+    var floor = lowestTurn(b, t.y) + 2;
+    if (a < 0 && a < floor) a = Math.min(0, floor);
+    t.a = a;
     t.x = Math.max(-1, Math.min(1, dx / (w / 2)));
     t.ry = t.x * 14;
+    // Normal speed in the middle, much faster toward the sides (up to 8 times on the right, 6 back on the left).
+    t.rate = 1 + Math.sign(t.x) * t.x * t.x * (t.x > 0 ? 7 : 7);
     kick();
   }, { passive: true });
-  document.addEventListener('mouseleave', function () { t.y = 0; t.a = 0; t.x = 0; t.ry = 0; kick(); });
+  document.addEventListener('mouseleave', function () { t.y = 0; t.a = 0; t.x = 0; t.ry = 0; t.rate = 1; kick(); });
 })();
 </script>
 </body>
