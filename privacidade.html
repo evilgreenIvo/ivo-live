@@ -61,7 +61,7 @@ footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
 <main class="wrap">
   <span class="kicker">// Privacidade</span>
   <h1>Política de privacidade</h1>
-  <p class="date">Atualizada em 22 de novembro de 2026 (versão 0.59)</p>
+  <p class="date">Atualizada em 28 de novembro de 2026 (versão 0.71.1)</p>
   <p class="lede">Esta página explica o que acontece com os seus dados no <strong>site</strong> do IVO LIVE (este endereço) e no <strong>app</strong> IVO LIVE para Android. Os dois funcionam de jeitos diferentes, por isso cada um tem a sua parte.</p>
 
   <section>
@@ -73,7 +73,33 @@ footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
       <li><strong>Troca automática de cena e Enviar › Por app (opcionais):</strong> se você ligar essas funções e o <strong>Acesso ao uso</strong> do Android, o app passa a saber <strong>qual app está aberto na frente</strong>, só durante uma gravação, live ou envio de tela, para trocar a cena, a qualidade ou esconder os outros apps. Ele não vê nada dentro dos outros apps. A lista de apps que você escolhe e o app que estava aberto ficam só no seu celular e <strong>não</strong> são enviados para nós nem entram nos dados anônimos de uso. Para desligar: tire o IVO LIVE de Configurações do Android › Acesso ao uso.</li>
       <li><strong>Relatório de erro:</strong> só sai se você tocar para enviar. Ele abre o seu app de e-mail com o relatório anexado, e você vê tudo antes de mandar. As chaves de transmissão vão escondidas.</li>
       <li><strong>Entrar com YouTube (opcional, só na live dupla):</strong> se você escolher entrar, o Google pede a sua permissão e o app passa a usar a API de Dados do YouTube só para <strong>ler o nome do seu canal</strong> e <strong>criar, ligar e encerrar as suas transmissões ao vivo</strong> (a live deitada e a em pé) quando você toca em Transmitir. A permissão do Google fica guardada só no seu celular; nada disso é enviado para nós, vendido ou compartilhado, e não é usado para nenhuma outra coisa. Você tira o acesso a qualquer momento em Configurações › Transmissão › Sair do YouTube, ou na sua conta Google em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. O uso desses dados segue a <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de dados do usuário dos serviços de API do Google</a>, incluindo os requisitos de uso limitado, e os <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Termos de Serviço do YouTube</a>.</li>
+      <li id="protecao"><strong>Como o login do YouTube é protegido:</strong>
+        <ul>
+          <li><strong>Criptografado no celular:</strong> a permissão do Google (o token de atualização) é guardada criptografada com AES-256-GCM, usando uma chave criada dentro do <strong>Android Keystore</strong>, o cofre de chaves do Android, no chip de segurança quando o celular tem um. A chave não sai do cofre, nem para o próprio app, e o texto guardado não serve em nenhum outro aparelho.</li>
+          <li><strong>Só no app:</strong> fica na área privada do IVO LIVE, que outros apps não conseguem ler. O backup do Android está desligado para o app, então ela não vai para a nuvem nem para outro celular.</li>
+          <li><strong>Sem servidor nosso:</strong> o app fala direto com o Google, sempre por conexão criptografada (HTTPS/TLS). Não existe servidor do IVO LIVE no caminho, então nenhum dado do YouTube passa por nós ou fica guardado conosco.</li>
+          <li><strong>Login sem senha guardada:</strong> o login é feito na página do próprio Google, com o padrão OAuth para apps de celular com PKCE. O app nunca vê a sua senha e não tem nenhum segredo embutido. O acesso usado em cada live vale por cerca de 1 hora e fica só na memória.</li>
+          <li><strong>Fora dos relatórios:</strong> o relatório de erro esconde o login antes de abrir o seu e-mail, e os dados anônimos de uso nunca incluem o login, o canal ou as suas lives.</li>
+          <li><strong>Apagar:</strong> em Configurações › Transmissão › Sair do YouTube, o app cancela a permissão no próprio Google e apaga o que estava guardado. Desinstalar o app também apaga tudo. Você ainda pode tirar o acesso em <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>. O Google trata os dados da sua conta conforme a <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidade do Google</a>.</li>
+        </ul>
+      </li>
       <li><strong>Serviços que o app acessa quando você usa a função:</strong> a plataforma da sua live (YouTube, Twitch, Kick ou outra que você escolher), o chat da Twitch e do YouTube (fonte Chat da live), as páginas que você colocar numa fonte Navegador, o teste de internet (Cloudflare) e o GitHub, para ver se existe versão nova. Cada serviço segue a política de privacidade dele.</li>
+    </ul>
+  </section>
+
+  <section id="google-user-data" lang="en">
+    <h2>Google user data (YouTube) — English</h2>
+    <p>This section summarizes, in English, how the IVO LIVE Android app handles Google user data obtained through the YouTube Data API when a person chooses <strong>Sign in with YouTube</strong> (optional, used only for the dual live).</p>
+    <ul>
+      <li><strong>Data accessed:</strong> the name of the YouTube channel the person picks, and the live broadcasts and live streams of that channel (to list scheduled ones, create them, bind them, start and end them, and read their ingestion address) when the person taps Transmitir. Scope requested: <code>https://www.googleapis.com/auth/youtube</code>.</li>
+      <li><strong>Use:</strong> only to show which channel is connected and to create and run the person's own live broadcasts. The data is not used for advertising, is not sold, is not shared with anyone, and is not used to develop, improve or train generalized AI or machine-learning models.</li>
+      <li><strong>Storage and protection:</strong> the OAuth refresh token is stored only on the person's phone, encrypted with AES-256-GCM using a non-exportable key generated inside the Android Keystore (hardware-backed where the device supports it). It is kept in the app's private storage, which other apps cannot read, and Android backup is disabled for the app, so it never leaves the device. Short-lived access tokens (about 1 hour) are kept only in memory.</li>
+      <li><strong>Transmission:</strong> the app talks directly to Google over HTTPS/TLS. IVO LIVE has no servers: no Google user data is transmitted to, processed by or stored by the developer.</li>
+      <li><strong>Sign-in:</strong> OAuth 2.0 for installed apps with PKCE, on Google's own sign-in page in the browser. The app never sees the person's password and ships no client secret.</li>
+      <li><strong>Error reports and analytics:</strong> error reports (sent only if the person chooses to) have the sign-in removed before they are shown, and the anonymous usage data never includes the sign-in, the channel or any YouTube data.</li>
+      <li><strong>Retention and deletion:</strong> the data stays on the phone only while the person is signed in. Settings › Transmissão › Sair do YouTube revokes the token with Google and deletes it from the phone; uninstalling the app also deletes it. Access can also be removed at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+      <li><strong>Policies:</strong> IVO LIVE's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements. By using Sign in with YouTube, people agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>, and Google handles their data under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
+      <li><strong>Contact:</strong> <a href="https://github.com/evilgreenIvo/ivo-live/issues" target="_blank" rel="noopener">github.com/evilgreenIvo/ivo-live/issues</a>.</li>
     </ul>
   </section>
 
