@@ -391,7 +391,7 @@ footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
   width: calc(var(--sw) + var(--bz) * 2); height: calc(var(--sw) * 1122 / 540 + var(--bz) * 2); margin: 6px 0 96px; }
 @media (min-width: 980px) { .stage { --sw: 290px; --bz: 8px; --d: 17px; } }
 .phone { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform;
-  transform: translateY(var(--fy, 0px)) rotateX(var(--rx, 6deg)) rotateY(var(--ry, -16deg)) rotateZ(var(--rz, 0deg)); }
+  transform: translateY(calc(var(--fy, 0px) * (1 - var(--dk, 0)))) rotateX(calc(var(--rx, 6deg) * (1 - var(--dk, 0)))) rotateY(calc(var(--ry, -16deg) * (1 - var(--dk, 0)))) rotateZ(calc(var(--rz, 0deg) * (1 - var(--dk, 0)) - 90deg * var(--dk, 0))); }
 .face { position: absolute; inset: 0; border-radius: var(--R); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .front { transform: translateZ(calc(var(--d) / 2)); padding: var(--bz);
   background: linear-gradient(145deg, #3a3d44, #0d0e11 38%, #24262c 62%, #0b0c0e);
@@ -505,6 +505,16 @@ footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
 .side.k { width: var(--d); left: calc(50% - var(--d) / 2); background: linear-gradient(180deg, #4a4d55, #16171b 40%, #2c2e34 70%, #101114); }
 .floor { position: absolute; left: 8%; right: 8%; bottom: -34px; height: 26px; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(57,255,106,.35), rgba(0,0,0,.6) 55%, transparent); filter: blur(6px); transform: scale(var(--fs, 1)); }
+/* Click the phone: it turns on its side and grows to almost the whole screen, showing the app in DeX;
+   click again (or outside, or Esc) and it goes back. */
+.screen .dexshot { position: absolute; left: 50%; top: 50%; width: 207.78%; height: 48.13%; max-width: none; object-fit: cover;
+  transform: translate(-50%, -50%) rotate(90deg); opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+.screen.dexon .dexshot { opacity: 1; }
+.dexback { position: fixed; inset: 0; z-index: 90; background: rgba(3,4,6,.84); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; cursor: zoom-out; }
+.dexlayer { position: fixed; z-index: 91; margin: 0 !important; }
+.dexhint { position: absolute; left: 50%; bottom: -70px; transform: translateX(-50%); white-space: nowrap; font: 600 10px var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); opacity: .6; transition: opacity .3s, color .3s; pointer-events: none; }
+.stage:hover .dexhint { opacity: 1; color: var(--acid); }
+.dexlayer .dexhint { opacity: 0 !important; }
 .stage.grabbing { cursor: grabbing; }
 .stage img { -webkit-user-drag: none; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .disc .led i, .disc .ledglow, .cam-tile i { animation: none; } .disc .led { filter: none; } }
@@ -730,6 +740,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
             <span class="onair" aria-hidden="true"><i></i>AO VIVO</span>
             <span class="rec" aria-hidden="true"><i></i><b id="recTime">00:00</b></span>
             <span class="tx" aria-hidden="true"></span>
+            <img class="dexshot" src="/docs/dex.webp" alt="" width="1919" height="995" loading="lazy" decoding="async">
             <div class="sheen" aria-hidden="true"></div>
           </div>
         </div>
@@ -748,6 +759,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
         <div class="side r"></div><div class="side l"></div><div class="side t"></div><div class="side b"></div>
       </div>
       <div class="floor" aria-hidden="true"></div>
+      <span class="dexhint" aria-hidden="true">Clique: modo DeX</span>
     </div>
   </div>
 </header>
@@ -1436,6 +1448,73 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
     shots[i].classList.add('on');
     screen.style.setProperty('--acc', shots[i].dataset.acc);
   }, 5000);
+})();
+</script>
+<script>
+/* The phone's DeX view: a click (not a drag) turns it on its side, facing you, and grows it to almost the
+   whole screen with the DeX picture; a second click (or outside, or Esc) brings it back. One eased move
+   each way (it speeds up, then slows into place). */
+(function () {
+  var stage = document.getElementById('stage'), phone = document.getElementById('phone');
+  var screen = phone && phone.querySelector('.screen');
+  if (!stage || !screen) return;
+  var k = 0, goal = 0, from = 0, t0 = 0, dur = 1000, raf = 0, holder = null, back = null, layer = null, box = null, down = null;
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function place() {
+    var W = box.width, H = box.height, vw = innerWidth, vh = innerHeight;
+    var s = Math.min(vw * .92 / H, vh * .86 / W);
+    var dx = vw / 2 - (box.left + W / 2), dy = vh / 2 - (box.top + H / 2);
+    layer.style.transform = 'translate(' + (dx * k).toFixed(1) + 'px,' + (dy * k).toFixed(1) + 'px) scale(' + (1 + (s - 1) * k).toFixed(4) + ')';
+    phone.style.setProperty('--dk', k.toFixed(4));
+    back.style.opacity = k.toFixed(3);
+    screen.classList.toggle('dexon', k > .45);
+  }
+  function step(now) {
+    var p = Math.min(1, (now - t0) / dur);
+    k = from + (goal - from) * ease(p);
+    place();
+    if (p < 1) { raf = requestAnimationFrame(step); return; }
+    raf = 0;
+    if (goal === 0) close2();
+  }
+  function open() {
+    if (!layer) {
+      box = stage.getBoundingClientRect();
+      holder = document.createElement('div');
+      var cs = getComputedStyle(stage);
+      holder.style.cssText = 'width:' + box.width + 'px;height:' + box.height + 'px;margin:' + cs.margin + ';justify-self:' + cs.justifySelf + ';';
+      stage.parentNode.insertBefore(holder, stage);
+      back = document.createElement('div'); back.className = 'dexback'; document.body.appendChild(back);
+      back.addEventListener('click', toggle);
+      layer = stage; document.body.appendChild(stage);
+      stage.classList.add('dexlayer');
+      stage.style.left = box.left + 'px'; stage.style.top = box.top + 'px';
+      phone.style.willChange = 'auto';
+      document.documentElement.style.overflow = 'hidden';
+    }
+    run(1);
+  }
+  function close2() {
+    holder.replaceWith(stage);
+    stage.classList.remove('dexlayer');
+    stage.style.left = stage.style.top = stage.style.transform = '';
+    phone.style.willChange = ''; phone.style.removeProperty('--dk');
+    back.remove(); back = null; layer = null; holder = null;
+    screen.classList.remove('dexon');
+    document.documentElement.style.overflow = '';
+  }
+  function run(g) { goal = g; from = k; t0 = performance.now(); if (!raf) raf = requestAnimationFrame(step); }
+  function toggle() { if (goal === 1) run(0); else open(); }
+  // A click is a press that barely moved and didn't last (a drag still turns the phone).
+  stage.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  stage.addEventListener('pointerup', function (e) {
+    if (!down) return;
+    var moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), quick = performance.now() - down.t < 450;
+    down = null;
+    if (moved < 6 && quick) toggle();
+  });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && goal === 1) run(0); });
+  addEventListener('resize', function () { if (layer && goal === 1) place(); });
 })();
 </script>
 </body>
