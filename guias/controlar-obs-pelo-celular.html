@@ -1,0 +1,249 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Como controlar o OBS pelo celular (Stream Deck grátis)</title>
+<meta name="description" content="Como controlar o OBS Studio do PC pelo celular Android, de graça: ligue o servidor WebSocket do OBS e use o celular como Stream Deck para trocar cenas e mutar sons.">
+<link rel="canonical" href="https://ivolive.com/guias/controlar-obs-pelo-celular.html">
+<meta property="og:title" content="Como controlar o OBS pelo celular (Stream Deck grátis)">
+<meta property="og:description" content="Como controlar o OBS Studio do PC pelo celular Android, de graça: ligue o servidor WebSocket do OBS e use o celular como Stream Deck para trocar cenas e mutar sons.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ivolive.com/guias/controlar-obs-pelo-celular.html">
+<meta property="og:image" content="https://ivolive.com/docs/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Como controlar o OBS pelo celular (Stream Deck grátis)", "description": "Como controlar o OBS Studio do PC pelo celular Android, de graça: ligue o servidor WebSocket do OBS e use o celular como Stream Deck para trocar cenas e mutar sons.", "inLanguage": "pt-BR", "mainEntityOfPage": "https://ivolive.com/guias/controlar-obs-pelo-celular.html", "image": "https://ivolive.com/docs/capa.png", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "IVO LIVE", "url": "https://ivolive.com/"}, "publisher": {"@type": "Organization", "name": "IVO LIVE", "logo": {"@type": "ImageObject", "url": "https://ivolive.com/assets/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IVO LIVE", "item": "https://ivolive.com/"}, {"@type": "ListItem", "position": 2, "name": "Guias", "item": "https://ivolive.com/guias/"}, {"@type": "ListItem", "position": 3, "name": "Como controlar o OBS pelo celular (Stream Deck grátis)"}]}]}</script>
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6426161266572963"
+     crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root {
+  --void: #000000; --card: #0E0F12; --acid: #39FF6A; --violet: #B26BFF;
+  --fg: #F3F3F6; --muted: #9C9FAA; --line: rgba(255,255,255,.09);
+  --cyan: #00E5FF; --card2: #16171B;
+  --chrome: linear-gradient(180deg, #FFFFFF 0%, #F3F3F6 36%, #9A9CA8 54%, #E3E4EA 70%, #FFFFFF 100%);
+  --expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --display: "Syne", "Arial Black", "Helvetica Neue", sans-serif;
+  --body: "Space Grotesk", "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--void); }
+body { margin: 0; position: relative; isolation: isolate; overflow-x: clip; background: var(--void); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--acid); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: .02em; text-decoration: none; }
+.brand img { width: 36px; height: 36px; filter: drop-shadow(0 0 12px rgba(57,255,106,.6)); }
+/* the site's effects: film grain, moving lights behind the top, chrome title with a passing light */
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.lights { position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: -1; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.light { position: absolute; border-radius: 50%; will-change: transform; }
+.light.l1 { width: 120vw; height: 120vw; max-width: 1000px; max-height: 1000px; left: -45%; top: -55%;
+  background: radial-gradient(circle, rgba(57,255,106,.30) 0%, rgba(57,255,106,.08) 38%, transparent 66%); animation: f1 16s ease-in-out infinite alternate; }
+.light.l2 { width: 90vw; height: 90vw; max-width: 760px; max-height: 760px; left: 30%; top: -20%;
+  background: radial-gradient(circle, rgba(0,229,255,.16) 0%, rgba(0,229,255,.04) 42%, transparent 66%); animation: f2 21s ease-in-out infinite alternate; }
+.light.l3 { width: 120vw; height: 120vw; max-width: 1000px; max-height: 1000px; right: -55%; top: -10%;
+  background: radial-gradient(circle, rgba(178,107,255,.36) 0%, rgba(178,107,255,.1) 38%, transparent 66%); animation: f3 18s ease-in-out infinite alternate; }
+@keyframes f1 { to { transform: translate(14%, 10%) scale(1.08); } }
+@keyframes f2 { to { transform: translate(-20%, -12%) scale(.9); } }
+@keyframes f3 { to { transform: translate(-10%, -14%) scale(1.1); } }
+.chrome { background-image: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.95) 50%, transparent 62%), var(--chrome);
+  background-size: 260% 100%, 100% 100%; background-position: 130% 0, 0 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s var(--expo) infinite;
+  filter: drop-shadow(0 0 22px rgba(255,255,255,.22)); }
+@keyframes sheen { 0%, 35% { background-position: 130% 0, 0 0; } 70%, 100% { background-position: -40% 0, 0 0; } }
+.cursor { position: fixed; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1.5px solid var(--acid); border-radius: 50%; pointer-events: none; z-index: 70; opacity: 0; transition: width .35s var(--expo), height .35s var(--expo), margin .35s var(--expo), background .3s, opacity .3s; }
+.cursor.on { opacity: 1; }
+.cursor.big { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(57,255,106,.12); }
+.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity 1s var(--expo), transform 1.1s var(--expo); }
+.js .reveal.in { opacity: 1; transform: none; }
+.back { color: var(--muted); font-size: 14px; }
+main { padding-block: 40px 56px; }
+.crumbs { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.crumbs a { color: var(--muted); }
+h1 { margin: 0 0 14px; font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; font-size: clamp(1.9rem, 6.5vw, 2.8rem); line-height: 1.08; }
+.lede { font-size: 1.12rem; color: #E2E3E8; margin: 0 0 8px; }
+.need { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 24px 0 8px; }
+.need p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+.need ul { margin: 0; padding-left: 20px; }
+h2 { margin: 40px 0 10px; font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1.2; }
+h2 .n { box-shadow: 0 0 18px rgba(57,255,106,.6); display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-right: 10px; border-radius: 50%; background: var(--acid); color: #04140A; font-size: .95rem; vertical-align: 2px; }
+p, li { color: #D6D7DD; }
+p { margin: 0 0 14px; }
+ul { padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+figure { margin: 18px 0 8px; text-align: center; }
+figure img { width: 100%; max-width: 300px; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 40px rgba(57,255,106,.14); }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.tip { border-left: 3px solid var(--violet); background: var(--card); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 22px 0; }
+.tip p:last-child { margin: 0; }
+.cta { display: inline-block; margin-top: 8px; padding: 15px 24px; background: var(--acid); color: #000; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 0 24px rgba(57,255,106,.55); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
+.cta:hover, .cta:focus-visible { transform: translateY(-3px); box-shadow: 0 0 44px rgba(57,255,106,.85); }
+.more { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; }
+.more h3 { margin: 0 0 12px; font-size: 1rem; color: var(--muted); font-weight: 500; }
+.cards { display: grid; gap: 12px; }
+.card { --x: 50%; --y: 0%; display: block; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; text-decoration: none;
+  background: radial-gradient(320px circle at var(--x) var(--y), rgba(255,255,255,.08), transparent 60%), linear-gradient(160deg, var(--card2), var(--card) 60%);
+  transition: transform .6s var(--expo), border-color .4s; }
+.card b { display: block; color: var(--fg); font-size: 1.05rem; margin-bottom: 4px; }
+.card span { color: var(--muted); font-size: 15px; }
+.card:hover { transform: translateY(-3px); border-color: rgba(57,255,106,.45); }
+/* back to the top: a round logo that floats in once the page is scrolled (phones; computers have the rail's) */
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 55;
+  width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1.5px solid var(--acid); background: rgba(0,0,0,.72);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
+  box-shadow: 0 0 22px rgba(57,255,106,.45), 0 10px 30px rgba(0,0,0,.6);
+  opacity: 0; transform: translateY(18px) scale(.8); pointer-events: none;
+  transition: opacity .45s var(--expo), transform .6s var(--expo), box-shadow .4s; }
+.totop img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.totop.on { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover, .totop:focus-visible { box-shadow: 0 0 36px rgba(57,255,106,.8), 0 10px 30px rgba(0,0,0,.6); }
+.totop:active { transform: scale(.92); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .cursor { display: none; }
+}
+footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+.legal { color: #6A6D76; font-size: 12px; max-width: 72ch; margin: 0; }
+.legal a { color: #8A8D96; }
+
+/* tables, questions and the link to the video (search guides) */
+.tab { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.tab table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 1rem; }
+.tab th, .tab td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tab tr:last-child td { border-bottom: 0; }
+.tab th { color: var(--acid); font-weight: 700; }
+.q h3 { margin: 22px 0 4px; font-size: 1.08rem; }
+.q p { margin-top: 0; }
+code { background: var(--card2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<button class="totop" type="button" aria-label="Voltar ao topo"><img src="../assets/logo.png" alt="" width="52" height="52"></button>
+<div class="lights" aria-hidden="true"><span class="light l1"></span><span class="light l2"></span><span class="light l3"></span></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="36" height="36">IVO LIVE</a>
+    <a class="back" href="./">Todos os guias</a>
+  </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="./">Guias</a> › Cenas e sons do OBS do PC em botões no Android.</p>
+<h1><span class="chrome">Como controlar o OBS pelo celular (Stream Deck grátis)</span></h1>
+<p class="lede">O OBS já vem com um servidor WebSocket, e com ele o celular vira um Stream Deck: um painel de botões com as suas cenas e os seus sons. No IVO LIVE isso se chama Página do OBS. Você precisa do OBS aberto no PC e dos dois aparelhos na mesma rede.</p>
+<div class="need"><p>Você vai precisar de</p><ul><li>OBS Studio 28 ou mais novo no PC (o WebSocket já vem junto).</li><li>O IVO LIVE no celular.</li><li>PC e celular na mesma rede Wi-Fi.</li></ul></div><h2><span class="n">1</span>Ligue o servidor WebSocket no OBS</h2><p>No OBS, abra Ferramentas › Configurações do servidor WebSocket e marque a opção que ativa o servidor. Depois toque em <b>Mostrar informações de conexão</b>: aparecem o IP, a porta e a senha.</p><div class="tip"><p>A senha dá controle do seu OBS a quem estiver na sua rede. Não mostre essa janela na live.</p></div><h2><span class="n">2</span>Crie a Página do OBS no celular</h2><p>No IVO LIVE, toque no ícone do <b>Controle remoto</b>, no alto da tela. Toque no lápis para editar, depois no mais (+), e escolha <b>Página do OBS</b>. Digite o IP e a senha.</p><h2><span class="n">3</span>Use os botões</h2><p>As cenas e os sons do seu OBS aparecem como botões. Tocou numa cena, ela muda no PC.</p><figure><img src="../docs/v2/remote.jpg" alt="O Controle remoto do IVO LIVE, com os botões em páginas. A Página do OBS entra aqui." width="540" height="1122" loading="lazy"><figcaption>O Controle remoto do IVO LIVE, com os botões em páginas. A Página do OBS entra aqui.</figcaption></figure><h2>O caminho contrário: Stream Deck controlando o celular</h2><p>Se você faz a live pelo celular e tem um Stream Deck de verdade, ou um programa que fala com o OBS, ligue <b>Controle pelo PC (Stream Deck)</b> na página do Controle remoto. O IVO LIVE passa a responder como se fosse um OBS.</p><h2>Não conectou?</h2><ul><li>Confira se o OBS está aberto e com o servidor ligado.</li><li>PC e celular precisam estar na mesma rede. Rede de convidados costuma isolar os aparelhos.</li><li>O firewall do Windows pode bloquear o OBS. Libere o acesso em redes privadas.</li><li>Se o IP do PC mudou, atualize na Página do OBS.</li></ul><h2>Perguntas comuns</h2><div class="q"><h3>É de graça?</h3><p>Hoje sim. O IVO LIVE está todo liberado por tempo limitado.</p><h3>Funciona pela internet, fora de casa?</h3><p>Não. É pela rede local.</p><h3>Precisa instalar plugin no OBS?</h3><p>Não, do OBS 28 em diante o WebSocket já vem junto.</p></div>
+<p style="margin-top:34px"><a class="cta" href="https://github.com/evilgreenIvo/ivo-live/releases/latest">Baixar o IVO LIVE grátis</a></p>
+<div class="more"><h3>Outros guias</h3><div class="cards"><a class="card" href="camera-do-celular-no-obs.html"><b>Como usar a câmera do celular no OBS sem fio</b><span>O celular vira a câmera do PC, por Wi-Fi e sem plugin.</span></a><a class="card" href="controle-remoto.html"><b>Celular como Stream Deck da sua live</b><span>Um segundo celular vira um painel de botões para a sua live.</span></a><a class="card" href="obs-para-android.html"><b>OBS para Android existe? O que usar no celular</b><span>O que o OBS diz sobre celular e o que dá para usar.</span></a><a class="card" href="live-no-celular.html"><b>Como fazer live pelo celular jogando</b><span>Do zero até a primeira live no YouTube, na Twitch ou na Kick.</span></a></div></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="legal">IVO LIVE é um app de live e gravação para Android. <a href="../privacidade.html">Privacidade</a> · <a href="../termos.html">Termos</a> · <a href="../">Página do app</a>. YouTube, Twitch, Kick e OBS são marcas dos seus donos; o IVO LIVE não tem ligação com eles.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Things rise into place as they scroll in (the page is complete without this).
+  var items = document.querySelectorAll('main h2, main figure, main .tip, main .need, main .card, main .cta');
+  items.forEach(function (el) { el.classList.add('reveal'); });
+  if ('IntersectionObserver' in window && !calm) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+  // A soft light that follows the finger or the mouse over each card.
+  document.querySelectorAll('.card').forEach(function (c) {
+    function at(e) { var r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
+    c.addEventListener('pointermove', at); c.addEventListener('pointerdown', at);
+  });
+  // Back to the top, fluidly: a long, soft curve (eases in, glides, settles) timed by the distance, that a
+  // finger or the wheel can interrupt. The floating logo rises with the page and fades; on arrival the
+  // lights at the top pulse and the title settles into place. The logo (rail, header) and the button use it.
+  (function () {
+    var btn = document.querySelector('.totop');
+    var running = 0;
+    // Smooth both ways (no jolt at the start, a long glide into the top).
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function stop() { running = 0; document.documentElement.style.scrollBehavior = ''; }
+    function arrive() {
+      var spring = 'cubic-bezier(.19, 1, .22, 1)';
+      var title = document.querySelector('.title, main h1');
+      if (title && title.animate) title.animate([
+        { transform: 'translateY(34px) scale(.965)', filter: 'blur(8px)', opacity: .35 },
+        { transform: 'none', filter: 'blur(0)', opacity: 1 }], { duration: 1100, easing: spring });
+      var lights = document.querySelector('.lights');
+      if (lights && lights.animate) lights.animate([
+        { filter: 'brightness(1)' }, { filter: 'brightness(1.9) saturate(1.3)' }, { filter: 'brightness(1)' }],
+        { duration: 1400, easing: 'ease-out' });
+    }
+    function up(e) {
+      if (e) e.preventDefault();
+      var from = window.scrollY || document.documentElement.scrollTop;
+      if (from < 2) return;
+      // With reduced motion asked for, a short, plain glide (no jump that loses the reader, no extras).
+      // The button goes up with the page and fades away.
+      if (!calm && btn && btn.animate && btn.classList.contains('on')) btn.animate([
+        { transform: 'none', opacity: 1 }, { transform: 'translateY(-14px) scale(1.08)', opacity: 1, offset: .18 },
+        { transform: 'translateY(-55vh) scale(.55)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.55, 0, .3, 1)' });
+      // (The page's own smooth scrolling would fight a frame-by-frame scroll.)
+      document.documentElement.style.scrollBehavior = 'auto';
+      var dur = calm ? Math.min(650, Math.max(380, 300 + from * 0.08)) : Math.min(1700, Math.max(950, 650 + from * 0.22));
+      var t0 = performance.now(), id = ++running, landed = false;
+      (function step(now) {
+        if (id !== running) return;
+        var k = Math.min(1, (now - t0) / dur);
+        window.scrollTo(0, Math.round(from * (1 - ease(k))));
+        // The title starts settling just before the page stops, so the two motions blend.
+        if (!calm && !landed && k > .78) { landed = true; arrive(); }
+        if (k < 1) requestAnimationFrame(step); else stop();
+      })(t0);
+    }
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (running) stop(); }, { passive: true }); });
+    document.querySelectorAll('a[href="#topo"], .totop').forEach(function (a) { a.addEventListener('click', up); });
+    window.__ivoUp = up;
+    if (btn) {
+      var shown = false, tick = false;
+      window.addEventListener('scroll', function () {
+        if (tick) return; tick = true;
+        requestAnimationFrame(function () {
+          var on = (window.scrollY || 0) > 520;
+          if (on !== shown) { shown = on; btn.classList.toggle('on', on); }
+          tick = false;
+        });
+      }, { passive: true });
+    }
+  })();
+
+  // The ring that follows the mouse (not on touch screens).
+  if (!calm && window.matchMedia('(pointer: fine)').matches) {
+    var ring = document.querySelector('.cursor'), tx = 0, ty = 0, x = 0, y = 0;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY; ring.classList.add('on');
+      ring.classList.toggle('big', !!e.target.closest('a, button, .card'));
+    });
+    document.addEventListener('pointerleave', function () { ring.classList.remove('on'); });
+    (function loop() { x += (tx - x) * .2; y += (ty - y) * .2; ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; requestAnimationFrame(loop); })();
+  }
+})();
+</script>
+</body>
+</html>

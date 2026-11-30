@@ -6,12 +6,17 @@ layout: null
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Como fazer live no celular sem PC · IVO LIVE</title>
+<title>Como fazer live pelo celular jogando (YouTube, Twitch e Kick)</title>
 <meta name="description" content="Passo a passo para fazer live de jogo direto do celular Android, sem computador: teste do celular, chave de transmissão do YouTube, Twitch ou Kick e o botão Transmitir.">
 <link rel="canonical" href="https://ivolive.com/guias/live-no-celular.html">
-<meta property="og:title" content="Como fazer live no celular sem PC">
+<meta property="og:title" content="Como fazer live pelo celular jogando (YouTube, Twitch e Kick)">
 <meta property="og:description" content="Passo a passo para fazer live de jogo direto do celular Android, sem computador: teste do celular, chave de transmissão do YouTube, Twitch ou Kick e o botão Transmitir.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://ivolive.com/guias/live-no-celular.html">
+<meta property="og:image" content="https://ivolive.com/docs/capa.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Como fazer live pelo celular jogando (YouTube, Twitch e Kick)", "description": "Passo a passo para fazer live de jogo direto do celular Android, sem computador: teste do celular, chave de transmissão do YouTube, Twitch ou Kick e o botão Transmitir.", "inLanguage": "pt-BR", "mainEntityOfPage": "https://ivolive.com/guias/live-no-celular.html", "image": "https://ivolive.com/docs/capa.png", "datePublished": "2026-11-23", "dateModified": "2026-11-30", "author": {"@type": "Organization", "name": "IVO LIVE", "url": "https://ivolive.com/"}, "publisher": {"@type": "Organization", "name": "IVO LIVE", "logo": {"@type": "ImageObject", "url": "https://ivolive.com/assets/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IVO LIVE", "item": "https://ivolive.com/"}, {"@type": "ListItem", "position": 2, "name": "Guias", "item": "https://ivolive.com/guias/"}, {"@type": "ListItem", "position": 3, "name": "Como fazer live pelo celular jogando (YouTube, Twitch e Kick)"}]}, {"@type": "VideoObject", "name": "Fiz o melhor app de live e gravação para Android", "description": "O IVO LIVE por dentro: cenas, transições, fontes, troca automática de cena e o avatar PNGtuber que fala com a voz.", "thumbnailUrl": ["https://i.ytimg.com/vi/S7GdKivQ9A0/maxresdefault.jpg"], "uploadDate": "2026-11-28T22:00:04+00:00", "duration": "PT3M45S", "embedUrl": "https://www.youtube.com/embed/S7GdKivQ9A0", "url": "https://www.youtube.com/watch?v=S7GdKivQ9A0", "inLanguage": "pt-BR", "hasPart": [{"@type": "Clip", "name": "Por que eu fiz um OBS pro celular", "startOffset": 0, "endOffset": 57, "url": "https://www.youtube.com/watch?v=S7GdKivQ9A0&t=0s"}, {"@type": "Clip", "name": "Cenas e transições", "startOffset": 57, "endOffset": 83, "url": "https://www.youtube.com/watch?v=S7GdKivQ9A0&t=57s"}, {"@type": "Clip", "name": "Fontes: tela do jogo, câmera, texto e filtros", "startOffset": 83, "endOffset": 130, "url": "https://www.youtube.com/watch?v=S7GdKivQ9A0&t=83s"}, {"@type": "Clip", "name": "Troca automática de cena", "startOffset": 130, "endOffset": 148, "url": "https://www.youtube.com/watch?v=S7GdKivQ9A0&t=130s"}, {"@type": "Clip", "name": "Avatar PNGtuber feito com IA", "startOffset": 148, "endOffset": 189, "url": "https://www.youtube.com/watch?v=S7GdKivQ9A0&t=148s"}, {"@type": "Clip", "name": "O que vem na parte 2", "startOffset": 189, "endOffset": 225, "url": "https://www.youtube.com/watch?v=S7GdKivQ9A0&t=189s"}]}]}</script>
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6426161266572963"
@@ -116,6 +121,40 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
 footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
 .legal { color: #6A6D76; font-size: 12px; max-width: 72ch; margin: 0; }
 .legal a { color: #8A8D96; }
+
+/* the video: a cover of ours, the player only when asked for */
+.vbox { margin: 30px 0 14px; }
+.vbox .vh { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+.vbox .vh::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 14px var(--acid); }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #050607; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(57,255,106,.10); }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cover { position: absolute; inset: 0; overflow: hidden; display: block; cursor: pointer; color: var(--fg); text-decoration: none;
+  background: radial-gradient(120% 130% at 86% 30%, rgba(57,255,106,.34), transparent 52%), radial-gradient(90% 120% at 10% 110%, rgba(178,107,255,.30), transparent 60%), linear-gradient(160deg, #0B0F0D, #050607 70%); }
+.cover .grid { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(57,255,106,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,106,.12) 1px, transparent 1px); background-size: 46px 46px; -webkit-mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); }
+.cover .ph { position: absolute; right: 8%; top: 9%; width: 27%; height: auto; margin: 0; border-radius: 20px; border: 5px solid #16191B; outline: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 60px rgba(0,0,0,.7), 0 0 50px rgba(57,255,106,.25); transform: perspective(900px) rotateY(-16deg) rotateX(4deg) rotate(3deg); transition: transform .8s var(--expo); }
+.cover .tx { position: absolute; left: 6%; top: 12%; width: 56%; }
+.cover .tx b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1rem, 3.5vw, 1.9rem); line-height: 1.1; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
+.cover .tx span { display: inline-block; margin-top: 10px; color: var(--acid); font-size: clamp(.78rem, 2.1vw, 1rem); }
+.cover .go { position: absolute; left: 6%; bottom: 11%; display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; border-radius: 999px; background: var(--acid); color: #04140A; font-weight: 700; font-size: clamp(.9rem, 2.4vw, 1.08rem); box-shadow: 0 0 34px rgba(57,255,106,.55); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
+.cover .go::before { content: ""; border-left: 15px solid #04140A; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+.cover .len { position: absolute; right: 14px; bottom: 12px; padding: 3px 9px; border-radius: 8px; background: rgba(0,0,0,.78); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.cover:hover .go { transform: scale(1.05); box-shadow: 0 0 54px rgba(57,255,106,.8); }
+.cover:hover .ph { transform: perspective(900px) rotateY(-8deg) rotateX(2deg) rotate(1deg) translateY(-6px); }
+.chaps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chaps li { margin: 0; }
+.chaps button { font: inherit; font-size: .92rem; color: var(--fg); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; text-align: left; transition: border-color .3s; }
+.chaps button i { font-style: normal; color: var(--acid); font-variant-numeric: tabular-nums; margin-right: 8px; }
+.chaps button:hover, .chaps button.on { border-color: var(--acid); }
+.vnote { margin: 10px 0 0; font-size: .86rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .player { border-radius: 16px; }
+  .cover .ph { right: 6%; top: 11%; width: 28%; border-radius: 13px; border-width: 3px; }
+  .cover .tx { width: 58%; left: 5%; top: 10%; }
+  .cover .go { left: 5%; bottom: 9%; padding: 9px 15px 9px 11px; }
+  .chaps { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .chaps button { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .cover .ph, .cover .go { transition: none; } }
 </style>
 </head>
 <body>
@@ -131,8 +170,9 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
 </header>
 <main class="wrap">
 <p class="crumbs"><a href="./">Guias</a> › Do zero até a primeira live no YouTube, na Twitch ou na Kick.</p>
-<h1><span class="chrome">Como fazer live no celular sem PC</span></h1>
+<h1><span class="chrome">Como fazer live pelo celular jogando</span></h1>
 <p class="lede">Com o IVO LIVE dá para transmitir do próprio celular para o YouTube, a Twitch ou a Kick, sem computador e sem cabo. O jogo, a sua voz e o chat vão juntos na mesma live. Este guia leva você da instalação até a primeira transmissão, e dá para fazer tudo em uns dez minutos.</p>
+<section class="vbox" aria-label="Vídeo"><p class="vh">Veja funcionando</p><div class="player" data-id="S7GdKivQ9A0" data-start="0" data-title="Fiz o melhor app de live e gravação para Android"><a class="cover" href="https://www.youtube.com/watch?v=S7GdKivQ9A0" aria-label="Assistir ao vídeo: Um OBS no celular: o app por dentro"><span class="grid"></span><img class="ph" src="../docs/v2/principal.jpg" alt="" width="540" height="1122" loading="lazy"><span class="tx"><b>Um OBS no celular: o app por dentro</b><span>IVO LIVE no YouTube</span></span><span class="go">Assistir</span><span class="len">3:45</span></a></div><ul class="chaps"><li><button type="button" data-t="0"><i>0:00</i>Por que eu fiz um OBS pro celular</button></li><li><button type="button" data-t="57"><i>0:57</i>Cenas e transições</button></li><li><button type="button" data-t="83"><i>1:23</i>Fontes: tela do jogo, câmera, texto e filtros</button></li><li><button type="button" data-t="130"><i>2:10</i>Troca automática de cena</button></li><li><button type="button" data-t="148"><i>2:28</i>Avatar PNGtuber feito com IA</button></li><li><button type="button" data-t="189"><i>3:09</i>O que vem na parte 2</button></li></ul><p class="vnote">O vídeo só carrega do YouTube quando você toca em assistir.</p></section>
 <div class="need"><p>Você vai precisar de</p><ul><li>O IVO LIVE instalado no celular (Android 10 ou mais novo).</li><li>Internet boa: Wi-Fi, ou 4G/5G com sinal forte.</li><li>Uma conta no YouTube, na Twitch ou na Kick que já possa fazer live.</li></ul></div>
 <h2><span class="n">1</span>Faça o teste do celular</h2>
 <p>Na primeira vez que você abre o app, ele testa o processador, a memória e o gravador do seu celular. Leva uns 15 segundos e não grava nada. No fim ele sugere uma qualidade que o seu aparelho aguenta, como 1080p a 30 quadros por segundo.</p>
@@ -155,7 +195,7 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
 <h2>Dicas para a live não travar</h2>
 <ul><li>Deixe ligada a Qualidade automática (Configurações › Live). Quando a internet piora, a qualidade da live baixa sozinha para não travar para quem assiste, e volta quando a internet melhora.</li><li>Live longa esquenta o celular. Deixe na tomada, tire a capinha e, se puder, use um cooler.</li><li>Quer guardar o vídeo também? Toque em Gravar. Dá para gravar e transmitir ao mesmo tempo, e o arquivo vai para Galeria › Filmes › IVO LIVE.</li></ul>
 <p style="margin-top:34px"><a class="cta" href="https://github.com/evilgreenIvo/ivo-live/releases/latest">Baixar o IVO LIVE grátis</a></p>
-<div class="more"><h3>Outros guias</h3><div class="cards"><a class="card" href="cenas-e-fontes.html"><b>Como montar cenas e fontes</b><span>Jogo, câmera, textos e chat na tela, e a troca de cena na hora.</span></a><a class="card" href="segundo-celular.html"><b>Como usar um segundo celular na live</b><span>Jogue num celular e transmita pelo outro, ou use o celular velho como câmera.</span></a><a class="card" href="controle-remoto.html"><b>Controle remoto: um Stream Deck no celular</b><span>Um segundo celular vira um painel de botões para a sua live.</span></a><a class="card" href="contagem-regressiva.html"><b>Como pôr uma contagem &quot;Começa em 5:00&quot;</b><span>Um relógio na tela de espera que troca para o jogo sozinho.</span></a></div></div>
+<div class="more"><h3>Outros guias</h3><div class="cards"><a class="card" href="live-vertical-e-horizontal.html"><b>Live vertical e horizontal ao mesmo tempo pelo celular</b><span>Duas lives de uma vez: a deitada e a em pé, sem PC.</span></a><a class="card" href="obs-para-android.html"><b>OBS para Android existe? O que usar no celular</b><span>O que o OBS diz sobre celular e o que dá para usar.</span></a><a class="card" href="cenas-e-fontes.html"><b>Como montar cenas e fontes</b><span>Jogo, câmera, textos e chat na tela, e a troca de cena na hora.</span></a><a class="card" href="tirar-ruido-do-microfone.html"><b>Como tirar o ruído do microfone do celular na live</b><span>Ventilador, teclado e rua fora da sua voz, ao vivo.</span></a></div></div>
 </main>
 <footer>
   <div class="wrap">
@@ -248,6 +288,26 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
     document.addEventListener('pointerleave', function () { ring.classList.remove('on'); });
     (function loop() { x += (tx - x) * .2; y += (ty - y) * .2; ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; requestAnimationFrame(loop); })();
   }
+})();
+</script>
+<script>
+(function () {
+  // The video only comes from YouTube when someone asks for it.
+  document.querySelectorAll('.vbox').forEach(function (box) {
+    var player = box.querySelector('.player'), id = player.dataset.id, chaps = box.querySelectorAll('.chaps button');
+    function play(at) {
+      var f = document.createElement('iframe');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.title = player.dataset.title;
+      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&hl=pt-BR&start=' + at;
+      player.replaceChildren(f);
+      chaps.forEach(function (c) { c.classList.toggle('on', c.dataset.t === String(at)); });
+    }
+    player.querySelector('.cover').addEventListener('click', function (e) { e.preventDefault(); play(player.dataset.start); });
+    chaps.forEach(function (c) { c.addEventListener('click', function () { play(c.dataset.t); player.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
+  });
 })();
 </script>
 </body>
