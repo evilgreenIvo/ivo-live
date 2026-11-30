@@ -9,6 +9,10 @@ layout: null
 <title>Como usar a câmera do celular no OBS sem fio · IVO LIVE</title>
 <meta name="description" content="Como usar a câmera do celular Android no OBS sem fio e sem plugin, por SRT: a configuração da Fonte de mídia no PC e o que ligar no celular, passo a passo.">
 <link rel="canonical" href="https://ivolive.com/guias/camera-do-celular-no-obs.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ivolive.com/guias/camera-do-celular-no-obs.html">
+<link rel="alternate" hreflang="en" href="https://ivolive.com/en/phone-camera-in-obs.html">
+<link rel="alternate" hreflang="es" href="https://ivolive.com/es/camara-del-celular-en-obs.html">
+<link rel="alternate" hreflang="x-default" href="https://ivolive.com/en/phone-camera-in-obs.html">
 <meta property="og:title" content="Como usar a câmera do celular no OBS sem fio">
 <meta property="og:description" content="Como usar a câmera do celular Android no OBS sem fio e sem plugin, por SRT: a configuração da Fonte de mídia no PC e o que ligar no celular, passo a passo.">
 <meta property="og:type" content="article">
@@ -131,6 +135,22 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
 .q h3 { margin: 22px 0 4px; font-size: 1.08rem; }
 .q p { margin-top: 0; }
 code { background: var(--card2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+
+.langs { display: inline-flex; gap: 12px; align-items: center; font-size: .92rem; }
+.langs a { color: var(--muted); text-decoration: none; }
+.langs a:hover { color: var(--fg); }
+.langs b { color: var(--acid); font-weight: 700; }
+.bar .langs + .back { margin-left: 18px; }
+.bar .brand, .bar .back { white-space: nowrap; }
+@media (max-width: 480px) { .bar .langs + .back { display: none; } }
+
+.langbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; padding: 11px 52px 11px 16px; background: #0B1A11; border-bottom: 1px solid rgba(57,255,106,.35); font-size: .95rem; }
+.langbar[hidden] { display: none; }
+.langbar a { padding: 6px 16px; border-radius: 999px; background: var(--acid); color: #04140A; font-weight: 700; text-decoration: none; }
+.langbar button { position: absolute; right: 8px; top: 50%; width: 40px; height: 40px; margin-top: -20px; font: inherit; font-size: 1.3rem; line-height: 1; color: var(--fg); background: none; border: 0; cursor: pointer; }
+.top-right .langs { font-size: .86rem; margin-right: 6px; }
+@media (max-width: 480px) { .topbar .brand { font-size: 0; gap: 0; } }
+@media (max-width: 400px) { .top-right .langs { gap: 8px; margin-right: 0; } }
 </style>
 </head>
 <body>
@@ -138,10 +158,30 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 <div class="cursor" aria-hidden="true"></div>
 <button class="totop" type="button" aria-label="Voltar ao topo"><img src="../assets/logo.png" alt="" width="52" height="52"></button>
 <div class="lights" aria-hidden="true"><span class="light l1"></span><span class="light l2"></span><span class="light l3"></span></div>
+<div class="langbar" id="langbar" hidden></div>
+<script>
+(function () {
+  var here = "pt", other = {"en": ["This page is available in English.", "View in English", "Close", "/en/phone-camera-in-obs.html", "en"], "es": ["Esta página está disponible en español.", "Ver en español", "Cerrar", "/es/camara-del-celular-en-obs.html", "es"]}, bar = document.getElementById('langbar'), want;
+  function keep(l) { try { localStorage.setItem('ivo-lang', l); } catch (e) {} }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-lang]'); if (a) keep(a.dataset.lang); });
+  try { want = localStorage.getItem('ivo-lang'); } catch (e) {}
+  if (!want) {
+    want = (navigator.language || '').slice(0, 2).toLowerCase();
+    if (want && want !== 'pt' && want !== 'es' && here === 'pt') want = 'en';
+  }
+  var o = other[want];
+  if (!o) return;
+  var t = document.createElement('span'), a = document.createElement('a'), x = document.createElement('button');
+  bar.lang = o[4]; t.textContent = o[0]; a.textContent = o[1]; a.href = o[3]; a.dataset.lang = want;
+  x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', o[2]);
+  x.addEventListener('click', function () { keep(here); bar.hidden = true; });
+  bar.append(t, a, x); bar.hidden = false;
+})();
+</script>
 <header>
   <div class="wrap bar">
     <a class="brand" href="../"><img src="../assets/logo.png" alt="" width="36" height="36">IVO LIVE</a>
-    <a class="back" href="./">Todos os guias</a>
+    <span class="langs" aria-label="Language"><b>PT</b><a href="/en/phone-camera-in-obs.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="/es/camara-del-celular-en-obs.html" hreflang="es" lang="es" data-lang="es">ES</a></span><a class="back" href="./">Todos os guias</a>
   </div>
 </header>
 <main class="wrap">

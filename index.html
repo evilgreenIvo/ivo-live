@@ -9,6 +9,10 @@ layout: null
 <title>IVO LIVE: app para fazer live de jogos no celular, como um OBS</title>
 <meta name="description" content="Grave e faça live dos seus jogos no Android (YouTube, Twitch, Kick), com cenas, fontes, mixer e filtros como no OBS. 100% grátis por tempo limitado (algumas funções vão ser pagas no futuro), sem anúncios, em português.">
 <link rel="canonical" href="https://ivolive.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://ivolive.com/">
+<link rel="alternate" hreflang="en" href="https://ivolive.com/en/">
+<link rel="alternate" hreflang="es" href="https://ivolive.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://ivolive.com/en/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="/assets/logo.png">
 <link rel="apple-touch-icon" href="/assets/logo.png">
@@ -666,6 +670,22 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 @media (min-width: 980px) { .trow { justify-content: center; overflow: visible; } .tphone { width: 150px; } .tcard:nth-child(even) { margin-top: 46px; } }
 @media (min-width: 1300px) { .tphone { width: 164px; } }
 @media (prefers-reduced-motion: reduce) { .tphone { animation: none; } }
+
+.langs { display: inline-flex; gap: 12px; align-items: center; font-size: .92rem; }
+.langs a { color: var(--muted); text-decoration: none; }
+.langs a:hover { color: var(--fg); }
+.langs b { color: var(--acid); font-weight: 700; }
+.bar .langs + .back { margin-left: 18px; }
+.bar .brand, .bar .back { white-space: nowrap; }
+@media (max-width: 480px) { .bar .langs + .back { display: none; } }
+
+.langbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; padding: 11px 52px 11px 16px; background: #0B1A11; border-bottom: 1px solid rgba(57,255,106,.35); font-size: .95rem; }
+.langbar[hidden] { display: none; }
+.langbar a { padding: 6px 16px; border-radius: 999px; background: var(--acid); color: #04140A; font-weight: 700; text-decoration: none; }
+.langbar button { position: absolute; right: 8px; top: 50%; width: 40px; height: 40px; margin-top: -20px; font: inherit; font-size: 1.3rem; line-height: 1; color: var(--fg); background: none; border: 0; cursor: pointer; }
+.top-right .langs { font-size: .86rem; margin-right: 6px; }
+@media (max-width: 480px) { .topbar .brand { font-size: 0; gap: 0; } }
+@media (max-width: 400px) { .top-right .langs { gap: 8px; margin-right: 0; } }
 </style>
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6426161266572963"
@@ -698,12 +718,32 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 </aside>
 
 <div class="page">
+<div class="langbar" id="langbar" hidden></div>
+<script>
+(function () {
+  var here = "pt", other = {"en": ["This page is available in English.", "View in English", "Close", "/en/", "en"], "es": ["Esta página está disponible en español.", "Ver en español", "Cerrar", "/es/", "es"]}, bar = document.getElementById('langbar'), want;
+  function keep(l) { try { localStorage.setItem('ivo-lang', l); } catch (e) {} }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-lang]'); if (a) keep(a.dataset.lang); });
+  try { want = localStorage.getItem('ivo-lang'); } catch (e) {}
+  if (!want) {
+    want = (navigator.language || '').slice(0, 2).toLowerCase();
+    if (want && want !== 'pt' && want !== 'es' && here === 'pt') want = 'en';
+  }
+  var o = other[want];
+  if (!o) return;
+  var t = document.createElement('span'), a = document.createElement('a'), x = document.createElement('button');
+  bar.lang = o[4]; t.textContent = o[0]; a.textContent = o[1]; a.href = o[3]; a.dataset.lang = want;
+  x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', o[2]);
+  x.addEventListener('click', function () { keep(here); bar.hidden = true; });
+  bar.append(t, a, x); bar.hidden = false;
+})();
+</script>
 <header class="hero" id="topo">
   <div class="lights" aria-hidden="true"><div class="light l1"></div><div class="light l2"></div><div class="light l3"></div></div>
   <div class="wrap">
     <div class="topbar">
       <a class="brand" href="#topo"><img src="/assets/logo.png" alt="" width="36" height="36">IVO LIVE</a>
-      <div class="top-right">
+      <div class="top-right"><span class="langs" aria-label="Language"><b>PT</b><a href="/en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="/es/" hreflang="es" lang="es" data-lang="es">ES</a></span>
         <a class="top-dl" href="https://github.com/evilgreenIvo/ivo-live/releases/latest" target="_blank" rel="noopener">Baixar</a>
         <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
       </div>
@@ -974,7 +1014,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a href="/guias/">Guias passo a passo</a> <a href="/guias/live-no-celular.html">Live pelo celular</a> <a href="/guias/live-vertical-e-horizontal.html">Live vertical e horizontal</a> <a href="/guias/obs-para-android.html">OBS para Android</a> <a href="/guias/vtuber-pelo-celular.html">VTuber pelo celular</a>
+      <a href="/en/" hreflang="en" lang="en" data-lang="en">English</a> <a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a> <a href="/guias/">Guias passo a passo</a> <a href="/guias/live-no-celular.html">Live pelo celular</a> <a href="/guias/live-vertical-e-horizontal.html">Live vertical e horizontal</a> <a href="/guias/obs-para-android.html">OBS para Android</a> <a href="/guias/vtuber-pelo-celular.html">VTuber pelo celular</a>
       <a href="https://github.com/evilgreenIvo/ivo-live/releases" target="_blank" rel="noopener">Todas as versões</a>
       <a href="https://github.com/evilgreenIvo/ivo-live/issues" target="_blank" rel="noopener">Relatar problema</a>
       <a href="https://github.com/evilgreenIvo/ivo-live/blob/main/NOTICE.md" target="_blank" rel="noopener">Créditos</a>
