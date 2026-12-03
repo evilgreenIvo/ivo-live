@@ -28,7 +28,7 @@ layout: null
      crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@1&display=swap">
 <style>
 :root {
   --void: #000000; --card: #0E0F12; --acid: #39FF6A; --violet: #B26BFF;
@@ -220,6 +220,8 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
   .chaps button { white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { .cover .ph, .cover .go { transition: none; } }
+/* mobile_fix totop */
+@media (max-width: 979px) { body { padding-bottom: 80px; } }
 </style>
 </head>
 <body>
@@ -265,10 +267,234 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 <h2>Install it in a minute</h2><ul><li>Tap the button below and download the IvoLive .apk file of the newest version.</li><li>Open it. If Android asks, allow installing apps from this source.</li><li>The app tells you when there's a new version.</li></ul>
 <p style="margin-top:34px"><a class="cta" href="https://github.com/evilgreenIvo/ivo-live/releases/latest">Download IVO LIVE free</a></p>
 <div class="tip"><p>Right now everything is free. Some features will be paid in the future. No account, no ads in the app. Android 10 or newer.</p></div>
+<!-- avaliar:begin -->
+<style>
+/* avaliar: the reviews at the end of the page */
+.rv { position: relative; padding: clamp(70px, 10vw, 130px) 0 clamp(60px, 8vw, 110px); overflow: hidden; }
+.rv::before { content: ""; position: absolute; left: 50%; top: 0; width: min(1100px, 92vw); height: 1px; translate: -50% 0;
+  background: linear-gradient(90deg, transparent, rgba(57,255,106,.45), transparent); }
+.rv-glow { position: absolute; width: 70vmin; height: 70vmin; left: -20vmin; top: 18%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(57,255,106,.10), transparent 62%); filter: blur(10px); }
+.rv-wrap { position: relative; width: min(1120px, 100% - 32px); margin: 0 auto; }
+.rv-kicker { display: inline-flex; align-items: center; gap: 12px; font: 700 12px var(--body, sans-serif); letter-spacing: .22em; text-transform: uppercase; color: var(--muted, #9C9FAA); }
+.rv-kicker::before { content: ""; width: 26px; height: 1.5px; background: var(--acid, #39FF6A); box-shadow: 0 0 8px var(--acid, #39FF6A); }
+.rv-title { margin: 14px 0 10px; font: 700 clamp(2.3rem, 6vw, 4.4rem)/1 var(--body, sans-serif); letter-spacing: -.035em; color: var(--fg, #F3F3F6); }
+.rv-title em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; color: #C9CCD4; font-size: 1.08em; }
+.rv-sub { margin: 0; max-width: 52ch; color: var(--muted, #9C9FAA); font-size: clamp(1rem, 3.6vw, 1.12rem); line-height: 1.6; }
+.rv-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 34px; }
+@media (min-width: 900px) { .rv-grid { grid-template-columns: 1.35fr .65fr; gap: 22px; } }
+.rv-card { position: relative; border: 1px solid var(--line, rgba(255,255,255,.09)); border-radius: 22px;
+  background: linear-gradient(160deg, var(--card2, #16171B), var(--card, #0E0F12) 62%); }
+.rv-form { padding: clamp(20px, 4vw, 32px); }
+.rv-stars { display: flex; gap: clamp(6px, 2vw, 12px); }
+.rv-star { position: relative; width: clamp(48px, 13vw, 62px); aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rv-star svg { width: 100%; height: 100%; overflow: visible; }
+.rv-star path { fill: rgba(255,255,255,.03); stroke: rgba(255,255,255,.3); stroke-width: 1.2; stroke-linejoin: round;
+  transition: fill .35s, stroke .35s, filter .35s; }
+.rv-star.lit path { fill: url(#rvFill); stroke: #B8FFCB; filter: drop-shadow(0 0 7px rgba(57,255,106,.75)); }
+.rv-star.hov path { stroke: var(--acid, #39FF6A); }
+.rv-star.pop svg { animation: rvpop .6s cubic-bezier(.2, 1.35, .35, 1); }
+.rv-star::after { content: ""; position: absolute; inset: 8%; border-radius: 50%; border: 1.5px solid var(--acid, #39FF6A); opacity: 0; pointer-events: none; }
+.rv-star.pop::after { animation: rvring .7s ease-out; }
+.rv-star:focus-visible { outline: 2px solid var(--acid, #39FF6A); outline-offset: 4px; border-radius: 12px; }
+@keyframes rvpop { 35% { scale: .82; } 70% { scale: 1.14; } }
+@keyframes rvring { from { opacity: .9; scale: .5; } to { opacity: 0; scale: 1.7; } }
+.rv-say { min-height: 1.4em; margin: 12px 0 20px; font: italic 400 clamp(1.5rem, 5vw, 2rem)/1.2 "Instrument Serif", Georgia, serif; color: var(--muted, #9C9FAA); transition: color .3s; }
+.rv-say.on { color: var(--fg, #F3F3F6); }
+.rv-say.on[data-v="5"] { color: var(--acid, #39FF6A); text-shadow: 0 0 18px rgba(57,255,106,.45); }
+.rv-field { display: block; margin-top: 14px; }
+.rv-field > span { display: block; margin-bottom: 8px; font: 700 12px var(--body, sans-serif); letter-spacing: .16em; text-transform: uppercase; color: var(--fg, #F3F3F6); }
+.rv-field > span i { font-style: normal; font-weight: 500; letter-spacing: .08em; color: var(--muted, #9C9FAA); text-transform: none; margin-left: 6px; }
+.rv-field textarea, .rv-field input { width: 100%; box-sizing: border-box; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.35); color: var(--fg, #F3F3F6); font: 400 16px/1.5 var(--body, sans-serif); resize: vertical; transition: border-color .25s, box-shadow .25s; }
+.rv-field textarea { min-height: 110px; }
+.rv-field textarea:focus, .rv-field input:focus { outline: none; border-color: var(--acid, #39FF6A); box-shadow: 0 0 0 3px rgba(57,255,106,.14); }
+.rv-field textarea::placeholder, .rv-field input::placeholder { color: #6B6E78; }
+.rv-count { display: block; margin-top: 6px; text-align: right; font: 500 12px var(--body, sans-serif); color: #6B6E78; font-variant-numeric: tabular-nums; }
+.rv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.rv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 20px; }
+.rv-send { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 4px; cursor: pointer;
+  background: var(--acid, #39FF6A); color: #04140A; font: 700 14px var(--body, sans-serif); letter-spacing: .16em; text-transform: uppercase;
+  box-shadow: 0 0 28px rgba(57,255,106,.45); transition: transform .3s, box-shadow .3s, opacity .3s, filter .3s; }
+.rv-send svg { width: 18px; height: 18px; }
+.rv-send:hover { box-shadow: 0 0 44px rgba(57,255,106,.7); transform: translateY(-1px); }
+.rv-send:disabled { opacity: .35; filter: saturate(.4); box-shadow: none; cursor: not-allowed; transform: none; }
+.rv-note { margin: 0; flex: 1 1 220px; font-size: .82rem; line-height: 1.5; color: #6B6E78; }
+.rv-msg { margin: 12px 0 0; min-height: 1.2em; font-size: .95rem; color: #FFB45A; }
+.rv-done { display: none; text-align: center; padding: 20px 6px 8px; }
+.rv-form.sent .rv-done { display: block; animation: rvin .7s cubic-bezier(.19, 1, .22, 1); }
+.rv-form.sent .rv-ask { display: none; }
+.rv-done .rv-badge { width: 76px; height: 76px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--acid, #39FF6A);
+  box-shadow: 0 0 34px rgba(57,255,106,.45), inset 0 0 20px rgba(57,255,106,.12); color: var(--acid, #39FF6A); }
+.rv-done .rv-badge svg { width: 34px; height: 34px; }
+.rv-done h3 { margin: 0 0 6px; font: 800 clamp(1.6rem, 5vw, 2.1rem)/1.1 var(--display, sans-serif); letter-spacing: .01em; color: var(--fg, #F3F3F6); }
+.rv-done p { margin: 0 0 18px; color: var(--muted, #9C9FAA); }
+.rv-again { padding: 10px 18px; border-radius: 99px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.03); color: var(--fg, #F3F3F6); font: 500 14px var(--body, sans-serif); cursor: pointer; }
+@keyframes rvin { from { opacity: 0; translate: 0 14px; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: none; } }
+.rv-score { padding: clamp(20px, 4vw, 30px); display: grid; align-content: start; gap: 10px; }
+.rv-avg { display: flex; align-items: baseline; gap: 10px; }
+.rv-avg b { font: 800 clamp(4.2rem, 17vw, 6rem)/.9 var(--display, sans-serif); letter-spacing: -.02em;
+  background: var(--chrome, linear-gradient(180deg, #fff, #9A9CA8 55%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(255,255,255,.08)); font-variant-numeric: tabular-nums; }
+.rv-avg span { font: 600 14px var(--body, sans-serif); letter-spacing: .14em; text-transform: uppercase; color: var(--muted, #9C9FAA); }
+.rv-mini { position: relative; width: 132px; height: 24px; }
+.rv-mini span { position: absolute; inset: 0; display: flex; gap: 2px; }
+.rv-mini svg { width: 24px; height: 24px; flex: none; }
+.rv-mini .bg path { fill: rgba(255,255,255,.1); }
+.rv-mini .fg { overflow: hidden; width: var(--w, 0%); transition: width 1.2s cubic-bezier(.19, 1, .22, 1); }
+.rv-mini .fg path { fill: var(--acid, #39FF6A); filter: drop-shadow(0 0 5px rgba(57,255,106,.6)); }
+.rv-score.empty .rv-avg, .rv-score.empty .rv-mini { display: none; }
+.rv-score.empty .rv-total { font: italic 400 clamp(1.5rem, 4.6vw, 1.9rem)/1.2 "Instrument Serif", Georgia, serif; color: var(--fg, #F3F3F6); }
+.rv-total { margin: 0; color: var(--muted, #9C9FAA); font-size: .95rem; }
+.rv-bars { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.rv-bars li { display: grid; grid-template-columns: 22px 1fr 34px; align-items: center; gap: 10px; font: 600 12px var(--body, sans-serif); color: var(--muted, #9C9FAA); font-variant-numeric: tabular-nums; }
+.rv-bars li i { position: relative; height: 3px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+.rv-bars li i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w, 0%); background: var(--acid, #39FF6A); box-shadow: 0 0 8px var(--acid, #39FF6A); transition: width 1.2s cubic-bezier(.19, 1, .22, 1); }
+.rv-bars li b { text-align: right; font-weight: 600; }
+.rv-list { display: flex; gap: 14px; margin-top: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+.rv-list::-webkit-scrollbar { display: none; }
+.rv-item { flex: 0 0 min(84%, 340px); scroll-snap-align: start; padding: 20px 20px 18px; display: flex; flex-direction: column; gap: 12px; }
+.rv-item.new { animation: rvin .8s cubic-bezier(.19, 1, .22, 1); border-color: rgba(57,255,106,.5); box-shadow: 0 0 30px rgba(57,255,106,.16); }
+.rv-item .rv-st { display: flex; gap: 3px; }
+.rv-item .rv-st svg { width: 16px; height: 16px; }
+.rv-item .rv-st path { fill: rgba(255,255,255,.12); }
+.rv-item .rv-st .on path { fill: var(--acid, #39FF6A); }
+.rv-item p { margin: 0; color: #D8D9DF; font-size: 1rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+.rv-item p.empty { color: #6B6E78; font-style: italic; }
+.rv-item small { margin-top: auto; font: 700 11px var(--body, sans-serif); letter-spacing: .16em; text-transform: uppercase; color: var(--muted, #9C9FAA); }
+.rv-item small b { color: var(--acid, #39FF6A); font-weight: 700; }
+.rv-more { display: none; margin: 18px auto 0; padding: 12px 22px; border-radius: 99px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.03); color: var(--fg, #F3F3F6); font: 500 14px var(--body, sans-serif); cursor: pointer; }
+@media (min-width: 900px) {
+  .rv-list { display: grid; grid-template-columns: repeat(3, 1fr); overflow: visible; }
+  .rv-item { flex: none; }
+  .rv-list .rv-item.extra { display: none; }
+  .rv-list.all .rv-item.extra { display: flex; }
+  .rv-more.on { display: block; }
+}
+@media (prefers-reduced-motion: reduce) { .rv-star.pop svg, .rv-star.pop::after, .rv-item.new, .rv-form.sent .rv-done { animation: none; } }
+</style>
+<section class="rv" id="avaliar" aria-labelledby="t-rv">
+  <div class="rv-glow" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="rvFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9FFCB"/><stop offset=".45" stop-color="#39FF6A"/><stop offset="1" stop-color="#00C853"/></linearGradient></defs></svg>
+  <div class="rv-wrap">
+    <span class="rv-kicker">From people who use it</span>
+    <h2 class="rv-title" id="t-rv">What do you <em>think?</em></h2>
+    <p class="rv-sub">Leave your rating and, if you like, tell how it went. No account, no e-mail: anonymous or with your nick.</p>
+    <div class="rv-grid">
+      <form class="rv-card rv-form" id="rvForm" novalidate>
+        <div class="rv-ask">
+          <div class="rv-stars" role="radiogroup" aria-label="Your rating"><button class="rv-star" type="button" role="radio" aria-checked="false" aria-label="1 star" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg></button><button class="rv-star" type="button" role="radio" aria-checked="false" aria-label="2 stars" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg></button><button class="rv-star" type="button" role="radio" aria-checked="false" aria-label="3 stars" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg></button><button class="rv-star" type="button" role="radio" aria-checked="false" aria-label="4 stars" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg></button><button class="rv-star" type="button" role="radio" aria-checked="false" aria-label="5 stars" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg></button></div>
+          <p class="rv-say" id="rvSay" aria-live="polite">Tap the stars</p>
+          <label class="rv-field"><span>Comment<i>optional</i></span><textarea name="text" maxlength="400" rows="4" placeholder="How did it go: what you liked, what froze, what’s missing…"></textarea><b class="rv-count">0/400</b></label>
+          <label class="rv-field"><span>Nick<i>optional</i></span><input name="nick" maxlength="24" autocomplete="nickname" placeholder="Leave it blank to stay anonymous"></label>
+          <input class="rv-hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="rv-row"><button class="rv-send" type="submit" disabled>Send review<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button><p class="rv-note">Comments show as plain text, without links. Anyone who offends is taken off.</p></div>
+          <p class="rv-msg" role="status"></p>
+        </div>
+        <div class="rv-done" role="status"><div class="rv-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div><h3></h3><p>Your review is already down below.</p><button class="rv-again" type="button">Rate again</button></div>
+      </form>
+      <aside class="rv-card rv-score empty" aria-label="Your rating">
+        <div class="rv-avg"><b id="rvAvg">&ndash;</b><span>of 5</span></div>
+        <div class="rv-mini" aria-hidden="true"><span class="bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg></span><span class="fg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg></span></div>
+        <p class="rv-total" id="rvTotal">Be the first to rate it</p>
+        <ol class="rv-bars" aria-hidden="true"><li data-s="5"><span>5★</span><i></i><b>0</b></li><li data-s="4"><span>4★</span><i></i><b>0</b></li><li data-s="3"><span>3★</span><i></i><b>0</b></li><li data-s="2"><span>2★</span><i></i><b>0</b></li><li data-s="1"><span>1★</span><i></i><b>0</b></li></ol>
+      </aside>
+    </div>
+    <div class="rv-list" id="rvList" aria-live="polite"></div>
+    <button class="rv-more" id="rvMore" type="button">See more</button>
+  </div>
+</section>
+<script>
+(function () {
+  var API = 'https://ivo-lives.ivo-lives.workers.dev', L = {"say": ["Tap the stars", "It froze.", "Needs work.", "It’s fine.", "Really good.", "Insane."], "sending": "Sending…", "first": "Be the first to rate it", "count1": "review", "countN": "reviews", "anon": "Anonymous", "today": "today", "day": "1 day ago", "days": "{n} days ago", "thanks": "Thanks{nick}!", "many": "You already rated today. Come back tomorrow!", "offline": "No connection right now. Try again.", "lang": "en", "dec": "."};
+  var f = document.getElementById('rvForm'); if (!f) return;
+  var stars = [].slice.call(f.querySelectorAll('.rv-star')), say = document.getElementById('rvSay'), send = f.querySelector('.rv-send'),
+    txt = f.querySelector('textarea'), nick = f.querySelector('input[name=nick]'), hp = f.querySelector('.rv-hp'), msg = f.querySelector('.rv-msg'),
+    count = f.querySelector('.rv-count'), list = document.getElementById('rvList'), more = document.getElementById('rvMore'), t0 = Date.now(), v = 0;
+  var STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.75 5.9 6.45.78-4.76 4.43 1.24 6.38L12 16.9l-5.68 3.19 1.24-6.38L2.8 9.28l6.45-.78z"/></svg>';
+  function paint(n, cls) { stars.forEach(function (s, i) { s.classList.toggle(cls, i < n); }); }
+  function pick(n) {
+    v = n; paint(n, 'lit');
+    stars.forEach(function (s, i) { s.setAttribute('aria-checked', String(i + 1 === n)); s.tabIndex = i + 1 === n ? 0 : -1; });
+    var s = stars[n - 1]; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop');
+    say.textContent = L.say[n]; say.classList.add('on'); say.dataset.v = n; send.disabled = false;
+  }
+  stars.forEach(function (s, i) {
+    s.addEventListener('click', function () { pick(i + 1); });
+    s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') paint(i + 1, 'hov'); });
+    s.addEventListener('pointerleave', function () { paint(0, 'hov'); });
+    s.addEventListener('keydown', function (e) {
+      var k = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+      if (!k) return; e.preventDefault(); var n = Math.min(5, Math.max(1, (v || i + 1) + k)); pick(n); stars[n - 1].focus();
+    });
+  });
+  txt.addEventListener('input', function () { count.textContent = txt.value.length + '/400'; });
+  function ago(d) { return d < 1 ? L.today : d === 1 ? L.day : L.days.replace('{n}', d); }
+  function card(r, isNew) {
+    var c = document.createElement('article'); c.className = 'rv-card rv-item' + (isNew ? ' new' : '');
+    var st = document.createElement('div'); st.className = 'rv-st'; st.setAttribute('aria-label', r.stars + '/5');
+    for (var i = 0; i < 5; i++) { var sp = document.createElement('span'); if (i < r.stars) sp.className = 'on'; sp.innerHTML = STAR; st.appendChild(sp); }
+    var p = document.createElement('p'); p.textContent = r.text || L.say[r.stars]; if (!r.text) p.className = 'empty';
+    var sm = document.createElement('small'); var b = document.createElement('b'); b.textContent = r.nick ? r.nick : L.anon;
+    sm.appendChild(document.createTextNode('// ')); sm.appendChild(b); sm.appendChild(document.createTextNode(' \u00b7 ' + ago(r.days)));
+    c.appendChild(st); c.appendChild(p); c.appendChild(sm); return c;
+  }
+  function score(d) {
+    var avg = document.getElementById('rvAvg'), tot = document.getElementById('rvTotal');
+    document.querySelector('.rv-score').classList.toggle('empty', !d.count);
+    avg.textContent = d.count ? String(d.avg.toFixed(1)).replace('.', L.dec) : '\u2013';
+    tot.textContent = d.count ? d.count + ' ' + (d.count === 1 ? L.count1 : L.countN) : L.first;
+    document.querySelector('.rv-mini .fg').style.setProperty('--w', (d.count ? d.avg / 5 * 100 : 0) + '%');
+    var max = Math.max(1, Math.max.apply(null, d.by));
+    [].slice.call(document.querySelectorAll('.rv-bars li')).forEach(function (li) {
+      var k = +li.dataset.s, n = d.by[k - 1] || 0; li.querySelector('i').style.setProperty('--w', (n / max * 100) + '%'); li.querySelector('b').textContent = n;
+    });
+  }
+  var data = null;
+  function load() {
+    fetch(API + '/v1/reviews').then(function (r) { return r.json(); }).then(function (d) {
+      data = d; score(d); list.textContent = '';
+      d.items.forEach(function (r, i) { var c = card(r); if (i >= 6) c.classList.add('extra'); list.appendChild(c); });
+      more.classList.toggle('on', d.items.length > 6);
+    }).catch(function () {});
+  }
+  more.addEventListener('click', function () { list.classList.add('all'); more.classList.remove('on'); });
+  // Read the reviews only when the section comes near (nothing for people who never scroll that far).
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); load(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  } else load();
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); if (!v || send.disabled) return;
+    send.disabled = true; var label = send.firstChild.nodeValue; send.firstChild.nodeValue = L.sending; msg.textContent = '';
+    fetch(API + '/v1/review', { method: 'POST', headers: { 'content-type': 'text/plain' },
+      body: JSON.stringify({ stars: v, text: txt.value, nick: nick.value, hp: hp.value, ms: Date.now() - t0, lang: L.lang }) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        send.firstChild.nodeValue = label;
+        if (x.s === 429) { msg.textContent = L.many; send.disabled = false; return; }
+        if (!x.j.ok) { msg.textContent = L.offline; send.disabled = false; return; }
+        var n = (x.j.review && x.j.review.nick) || '';
+        f.querySelector('.rv-done h3').textContent = L.thanks.replace('{nick}', n ? ', ' + n : '');
+        f.classList.add('sent');
+        if (x.j.review) {
+          list.insertBefore(card(x.j.review, true), list.firstChild);
+          if (data) { data.by[v - 1]++; data.avg = (data.avg * data.count + v) / (data.count + 1); data.count++; score(data); }
+        }
+      })
+      .catch(function () { send.firstChild.nodeValue = label; msg.textContent = L.offline; send.disabled = false; });
+  });
+  f.querySelector('.rv-again').addEventListener('click', function () {
+    f.classList.remove('sent'); txt.value = ''; count.textContent = '0/400'; v = 0; paint(0, 'lit');
+    say.textContent = L.say[0]; say.classList.remove('on'); send.disabled = true; t0 = Date.now();
+  });
+})();
+</script>
+<!-- avaliar:end -->
 </main>
 <footer>
   <div class="wrap">
-    <p class="legal">IVO LIVE is an app to stream and record on Android. <a href="../privacidade.html">Privacy</a> · <a href="../termos.html">Terms (Portuguese)</a>. YouTube, Twitch, Kick, OBS and Stream Deck are trademarks of their owners; IVO LIVE has no connection with them.</p>
+    <p class="legal">IVO LIVE is an app to stream and record on Android. <a href="../privacidade.html">Privacy</a> · <a href="../termos.html">Terms (Portuguese)</a> <a href="#avaliar">Rate the app</a>. YouTube, Twitch, Kick, OBS and Stream Deck are trademarks of their owners; IVO LIVE has no connection with them.</p>
   </div>
 </footer>
 <script>
@@ -335,11 +561,15 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
     document.querySelectorAll('a[href="#topo"], .totop').forEach(function (a) { a.addEventListener('click', up); });
     window.__ivoUp = up;
     if (btn) {
-      var shown = false, tick = false;
+      var shown = false, tick = false, lastY = 0, goingUp = false;
       window.addEventListener('scroll', function () {
         if (tick) return; tick = true;
         requestAnimationFrame(function () {
-          var on = (window.scrollY || 0) > 520;
+          // On a phone it would sit on the text being read: away going down, back going up or at the end.
+          var y = window.scrollY || 0, d = y - lastY;
+          if (Math.abs(d) > 8) { goingUp = d < 0; lastY = y; }
+          var end = y + window.innerHeight > document.documentElement.scrollHeight - 160;
+          var on = y > 520 && (goingUp || end || window.innerWidth >= 980);
           if (on !== shown) { shown = on; btn.classList.toggle('on', on); }
           tick = false;
         });

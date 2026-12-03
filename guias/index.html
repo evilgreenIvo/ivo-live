@@ -117,6 +117,8 @@ figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
 footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
 .legal { color: #6A6D76; font-size: 12px; max-width: 72ch; margin: 0; }
 .legal a { color: #8A8D96; }
+/* mobile_fix totop */
+@media (max-width: 979px) { body { padding-bottom: 80px; } }
 </style>
 </head>
 <body>
@@ -205,11 +207,15 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
     document.querySelectorAll('a[href="#topo"], .totop').forEach(function (a) { a.addEventListener('click', up); });
     window.__ivoUp = up;
     if (btn) {
-      var shown = false, tick = false;
+      var shown = false, tick = false, lastY = 0, goingUp = false;
       window.addEventListener('scroll', function () {
         if (tick) return; tick = true;
         requestAnimationFrame(function () {
-          var on = (window.scrollY || 0) > 520;
+          // On a phone it would sit on the text being read: away going down, back going up or at the end.
+          var y = window.scrollY || 0, d = y - lastY;
+          if (Math.abs(d) > 8) { goingUp = d < 0; lastY = y; }
+          var end = y + window.innerHeight > document.documentElement.scrollHeight - 160;
+          var on = y > 520 && (goingUp || end || window.innerWidth >= 980);
           if (on !== shown) { shown = on; btn.classList.toggle('on', on); }
           tick = false;
         });
