@@ -315,50 +315,101 @@ footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
   .card.wide { grid-column: span 2; }
   .card { min-height: 250px; }
 }
-/* phone menu: button beside "Baixar", full-screen glass panel (computers have the rail) */
+/* menu:begin */
+/* phone menu: the button beside "Baixar" is an audio meter; the menu opens like going live (computers have the rail) */
 .top-right { display: flex; align-items: stretch; gap: 10px; }
-.menu-btn { width: 42px; padding: 0; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-  border: 1px solid rgba(255,255,255,.22); background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; transition: border-color .3s; }
-.menu-btn i { display: block; width: 18px; height: 1.5px; background: var(--fg); }
-.menu-btn:hover, .menu-btn:focus-visible { border-color: var(--acid); }
-.menu { position: fixed; inset: 0; z-index: 58; display: flex; flex-direction: column; justify-content: center; gap: 4px;
-  padding: 96px max(28px, env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px)) max(28px, env(safe-area-inset-left, 0px));
-  /* No blur behind: a phone redrew the whole blurred screen on every frame of the opening (the flicker). */
-  background: radial-gradient(120% 60% at 0% 0%, rgba(57,255,106,.16), transparent 60%), radial-gradient(120% 60% at 100% 100%, rgba(178,107,255,.2), transparent 60%), #050507;
-  overscroll-behavior: contain; touch-action: none;
-  opacity: 0; visibility: hidden; transition: opacity .22s ease, visibility 0s .22s; }
-/* Opening on purpose like a glitched screen: slices that jump and settle, under half a second. */
-.menu.open { opacity: 1; visibility: visible; transition: opacity .1s ease; animation: menuGlitch .46s steps(1, end) both; }
-@keyframes menuGlitch {
-  0%   { clip-path: inset(0 0 100% 0); transform: translateX(0); }
-  8%   { clip-path: inset(12% 0 62% 0); transform: translateX(-10px); }
-  16%  { clip-path: inset(48% 0 22% 0); transform: translateX(12px); }
-  24%  { clip-path: inset(0 0 74% 0); transform: translateX(-6px); }
-  34%  { clip-path: inset(30% 0 8% 0); transform: translateX(8px) skewX(-4deg); }
-  46%  { clip-path: inset(0 0 40% 0); transform: translateX(-3px); }
-  58%  { clip-path: inset(18% 0 0 0); transform: translateX(4px); }
-  70%  { clip-path: inset(0); transform: translateX(-1px); }
-  100% { clip-path: inset(0); transform: none; }
+.menu-btn { position: relative; width: 44px; padding: 0 0 0 11px; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px;
+  border: 1px solid rgba(255,255,255,.22); background: rgba(0,0,0,.35); cursor: pointer; transition: border-color .3s, box-shadow .3s; -webkit-tap-highlight-color: transparent; }
+.menu-btn i { display: block; height: 2px; width: 20px; border-radius: 2px; background: var(--fg); transform-origin: left center; transform: scaleX(var(--s, 1)); }
+.menu-btn i:nth-child(1) { --s: .9; animation: mbvu 1.6s ease-in-out infinite; }
+.menu-btn i:nth-child(2) { --s: .55; background: var(--acid); box-shadow: 0 0 8px var(--acid); animation: mbvu 1.6s ease-in-out .35s infinite; }
+.menu-btn i:nth-child(3) { --s: .75; animation: mbvu 1.6s ease-in-out .7s infinite; }
+@keyframes mbvu { 0%, 100% { transform: scaleX(var(--s)); } 30% { transform: scaleX(1); } 60% { transform: scaleX(calc(var(--s) * .55)); } }
+.menu-btn:hover, .menu-btn:focus-visible { border-color: var(--acid); box-shadow: 0 0 18px rgba(57,255,106,.35); }
+.menu-btn:active { transform: scale(.92); }
+.menu-btn[aria-expanded="true"] i { animation-play-state: paused; }
+
+.menu { position: fixed; inset: 0; z-index: 58; display: flex; flex-direction: column; overflow: hidden;
+  padding: max(18px, env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) 0 max(22px, env(safe-area-inset-left, 0px));
+  background: #040506; overscroll-behavior: contain; touch-action: none;
+  clip-path: circle(0px at var(--mx, 90%) var(--my, 40px)); visibility: hidden;
+  transition: clip-path .55s cubic-bezier(.7, 0, .84, 0), visibility 0s .55s; }
+.menu.open { clip-path: circle(var(--mr, 150vmax) at var(--mx, 90%) var(--my, 40px)); visibility: visible;
+  transition: clip-path .8s cubic-bezier(.16, 1, .3, 1), visibility 0s; }
+/* the light behind: the hero's green and violet, slowly turning, and a faint grid */
+.mn-bg { position: absolute; inset: 0; pointer-events: none; }
+.mn-bg i { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .55; }
+.mn-bg .l1 { width: 90vmax; height: 90vmax; left: -40vmax; top: -38vmax; background: radial-gradient(circle, rgba(57,255,106,.42), transparent 60%); animation: mnfloat 9s ease-in-out infinite alternate; }
+.mn-bg .l2 { width: 80vmax; height: 80vmax; right: -42vmax; bottom: -34vmax; background: radial-gradient(circle, rgba(178,107,255,.38), transparent 60%); animation: mnfloat 11s ease-in-out infinite alternate-reverse; }
+@keyframes mnfloat { to { transform: translate(6vmax, 5vmax) scale(1.08); } }
+.mn-bg .grid { position: absolute; inset: 0; opacity: .28;
+  background-image: linear-gradient(rgba(57,255,106,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,106,.10) 1px, transparent 1px); background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(80% 70% at 50% 45%, #000, transparent 80%); mask-image: radial-gradient(80% 70% at 50% 45%, #000, transparent 80%); }
+/* the signal that opens it: a ring leaving the button */
+.mn-ring { position: fixed; z-index: 59; left: var(--mx, 90%); top: var(--my, 40px); width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%;
+  border: 2px solid var(--acid); box-shadow: 0 0 24px var(--acid), inset 0 0 18px rgba(57,255,106,.5); pointer-events: none; opacity: 0; }
+.mn-ring.go { animation: mnring .75s cubic-bezier(.16, 1, .3, 1); }
+@keyframes mnring { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(16); } }
+
+.mn-top { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+.mn-live { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 10px; border-radius: 6px; background: #E5252B; color: #fff;
+  font: 700 12px var(--body); letter-spacing: .16em; text-transform: uppercase; box-shadow: 0 0 24px rgba(229,37,43,.45);
+  opacity: 0; transform: translateY(-10px); transition: opacity .4s, transform .6s var(--expo); }
+.mn-live i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: mnblink 1s steps(2, start) infinite; }
+.mn-live b { font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .08em; padding-left: 8px; border-left: 1px solid rgba(255,255,255,.4); }
+@keyframes mnblink { to { visibility: hidden; } }
+.menu.open .mn-live { opacity: 1; transform: none; transition-delay: .25s; }
+/* closing is the red stop, like ending a recording */
+.menu-x { display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: var(--fg); cursor: pointer;
+  font: 700 12px var(--body); letter-spacing: .18em; text-transform: uppercase; opacity: 0; transform: translateY(-10px); transition: opacity .4s, transform .6s var(--expo); }
+.menu-x span { position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.28); display: grid; place-items: center; transition: border-color .3s, transform .3s; }
+.menu-x span::before { content: ""; width: 14px; height: 14px; border-radius: 3px; background: #FF3B3B; box-shadow: 0 0 14px rgba(255,59,59,.7); }
+.menu-x:active span { transform: scale(.9); border-color: #FF3B3B; }
+.menu.open .menu-x { opacity: 1; transform: none; transition-delay: .3s; }
+
+.mn-list { position: relative; list-style: none; margin: auto 0; padding: 18px 0; counter-reset: mn; }
+.mn-list li { position: relative; }
+.mn-list a { position: relative; display: flex; align-items: center; gap: 14px; padding: 9px 0 11px; text-decoration: none; color: var(--fg); -webkit-tap-highlight-color: transparent; }
+.mn-list small { flex: none; width: 30px; font: 700 11px var(--body); letter-spacing: .14em; color: var(--acid); opacity: 0; transition: opacity .5s; }
+.mn-w { flex: 1; display: block; overflow: hidden; padding: .04em 0 .1em; }
+.mn-w span { display: block; font: 800 clamp(1.6rem, 8.1vw, 3.2rem)/1.04 var(--display); text-transform: uppercase; letter-spacing: -.015em; white-space: nowrap;
+  background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent;
+  transform: translateY(112%) skewY(7deg); transform-origin: left bottom; transition: transform .9s var(--expo); }
+.mn-list svg { flex: none; width: 22px; height: 22px; color: var(--acid); opacity: 0; transform: translateX(-12px); transition: opacity .4s, transform .6s var(--expo); }
+.mn-list a::after { content: ""; position: absolute; left: 44px; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--acid), rgba(57,255,106,.15) 60%, transparent);
+  box-shadow: 0 0 8px rgba(57,255,106,.5); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--expo); }
+.menu.open .mn-list small { opacity: 1; transition-delay: calc(.32s + var(--i) * .07s); }
+.menu.open .mn-w span { transform: none; transition-delay: calc(.22s + var(--i) * .07s); }
+.menu.open .mn-list svg { opacity: .9; transform: none; transition-delay: calc(.45s + var(--i) * .07s); }
+.menu.open .mn-list a::after { transform: scaleX(1); transition-delay: calc(.4s + var(--i) * .07s); }
+.mn-list a:active .mn-w span, .mn-list a:hover .mn-w span, .mn-list a:focus-visible .mn-w span { background: none; color: var(--acid); text-shadow: 0 0 22px rgba(57,255,106,.55); }
+.mn-list a:active svg { transform: translateX(6px); }
+.mn-list a.on .mn-w span { background: none; color: var(--acid); }
+
+.mn-foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 0 18px;
+  opacity: 0; transform: translateY(16px); transition: opacity .5s, transform .8s var(--expo); }
+.menu.open .mn-foot { opacity: 1; transform: none; transition-delay: .55s; }
+.mn-langs { display: flex; gap: 4px; }
+.mn-langs a, .mn-langs b { min-width: 40px; padding: 10px 0; text-align: center; border: 1px solid rgba(255,255,255,.16); font: 700 12px var(--body); letter-spacing: .14em; color: var(--muted); text-decoration: none; }
+.mn-langs b { color: #04140A; background: var(--acid); border-color: var(--acid); }
+.mn-dl { display: inline-flex; align-items: center; gap: 10px; padding: 15px 18px; white-space: nowrap; background: var(--acid); color: #04140A; text-decoration: none;
+  font: 700 13px var(--body); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 0 30px rgba(57,255,106,.55); }
+.mn-dl svg { width: 16px; height: 16px; }
+.mn-band { position: relative; margin: 0 calc(-1 * max(22px, env(safe-area-inset-left, 0px))); padding: 12px 0 max(14px, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(57,255,106,.25); background: rgba(57,255,106,.06); overflow: hidden; white-space: nowrap; }
+.mn-band div { display: inline-flex; gap: 26px; padding-left: 26px; animation: mnband 18s linear infinite; }
+.mn-band span { font: 800 15px var(--display); text-transform: uppercase; color: var(--fg); letter-spacing: .02em; }
+.mn-band em { font: 800 15px var(--display); font-style: normal; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px var(--acid); }
+@keyframes mnband { to { transform: translateX(-50%); } }
+@media (max-width: 374px) { .mn-w span { font-size: 7.5vw; } .mn-list a { gap: 10px; } .mn-list small { width: 24px; } .mn-list a::after { left: 34px; } }
+html.mn-lock, html.mn-lock body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu.open { transition: opacity .25s, visibility 0s; clip-path: none; opacity: 0; }
+  .menu.open { opacity: 1; }
+  .menu-btn i, .mn-bg i, .mn-band div, .mn-live i { animation: none; }
+  .mn-w span, .mn-list svg, .mn-list a::after, .mn-foot, .mn-live, .menu-x { transition: none; }
 }
-.menu.open a { animation: menuRgb .5s steps(2, end) both; animation-delay: calc(var(--i) * 60ms + 120ms); }
-@keyframes menuRgb {
-  0%   { text-shadow: 4px 0 #ff2bd6, -4px 0 #00e5ff; transform: translateX(6px); }
-  40%  { text-shadow: -3px 0 #ff2bd6, 3px 0 #00e5ff; transform: translateX(-4px); }
-  100% { text-shadow: none; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .menu.open, .menu.open a { animation: none; } }
-.menu a { display: flex; align-items: baseline; gap: 14px; text-decoration: none; color: var(--fg);
-  font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 9.4vw, 3.6rem); line-height: 1.14; text-transform: uppercase;
-  opacity: 0; transform: translateY(34px); transition: transform .8s var(--expo), opacity .6s var(--expo), color .3s; }
-.menu a small { font-family: var(--body); font-size: 11px; font-weight: 700; letter-spacing: .2em; color: var(--acid); }
-.menu.open a { opacity: 1; transform: none; transition-delay: calc(var(--i) * 60ms + 120ms); }
-.menu a:hover, .menu a:active { color: var(--acid); }
-.menu a.dl { align-self: flex-start; margin-top: 26px; padding: 15px 24px; background: var(--acid); color: #000; font-family: var(--body); font-size: 13px; letter-spacing: .14em; line-height: 1; box-shadow: 0 0 26px rgba(57,255,106,.55); }
-.menu-x { position: absolute; top: 18px; right: max(16px, env(safe-area-inset-right, 0px)); width: 42px; height: 36px; padding: 0; cursor: pointer;
-  border: 1px solid var(--acid); background: transparent; transform: rotate(-90deg) scale(.6); opacity: 0; transition: transform .7s var(--expo), opacity .4s; }
-.menu.open .menu-x { transform: none; opacity: 1; transition-delay: .15s; }
-.menu-x::before, .menu-x::after { content: ""; position: absolute; left: 11px; right: 11px; top: 50%; height: 1.5px; background: var(--acid); transform: rotate(45deg); }
-.menu-x::after { transform: rotate(-45deg); }
+/* menu:end */
 /* back to the top: a round logo that floats in once the page is scrolled (phones; computers have the rail's) */
 .totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 55;
   width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1.5px solid var(--acid); background: rgba(0,0,0,.72);
@@ -645,7 +696,6 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 /* One accent: the chat bullets all green, the screenshots' glow green only. */
 .points li::before, .points li:nth-child(2)::before, .points li:nth-child(3)::before { background: var(--acid); box-shadow: 0 0 10px rgba(57,255,106,.6); }
 .chat-shot img { box-shadow: 0 0 70px rgba(57,255,106,.14); }
-.menu { background: radial-gradient(120% 60% at 0% 0%, rgba(57,255,106,.12), transparent 60%), #060707 !important; }
 /* Green-filled cards become dark ones with a green edge (green stays for what you press). */
 .card.acid { background: linear-gradient(180deg, #101312, #0b0d0c); color: var(--fg); border-color: rgba(57,255,106,.4); box-shadow: inset 0 1px 0 rgba(57,255,106,.15); }
 .card.acid h3, .card.acid p { color: var(--fg); }
@@ -704,13 +754,25 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 <button class="totop" type="button" aria-label="Voltar ao topo"><img src="/assets/logo.webp" alt="" width="52" height="52"></button>
 
 <nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
-  <button class="menu-x" type="button" aria-label="Fechar menu"></button>
-  <a href="#funcoes" style="--i:0"><small>01</small>Funções</a>
-  <a href="#chat" style="--i:1"><small>02</small>Chat</a>
-  <a href="#video" style="--i:2"><small>03</small>Vídeo</a>
-  <a href="/guias/" style="--i:3"><small>04</small>Guias</a>
-  <a class="dl" href="https://github.com/evilgreenIvo/ivo-live/releases/latest" target="_blank" rel="noopener" style="--i:4">Baixar grátis</a>
+  <div class="mn-bg" aria-hidden="true"><i class="l1"></i><i class="l2"></i><div class="grid"></div></div>
+  <div class="mn-top">
+    <span class="mn-live" aria-hidden="true"><i></i>Ao vivo<b id="mnTime">00:00</b></span>
+    <button class="menu-x" type="button" aria-label="Fechar menu">Fechar<span></span></button>
+  </div>
+  <ol class="mn-list">
+    <li style="--i:0"><a href="#funcoes"><small>01</small><span class="mn-w"><span>Funções</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+    <li style="--i:1"><a href="#chat"><small>02</small><span class="mn-w"><span>Chat</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+    <li style="--i:2"><a href="#video"><small>03</small><span class="mn-w"><span>Vídeo</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+    <li style="--i:3"><a href="/guias/"><small>04</small><span class="mn-w"><span>Guias</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+    <li style="--i:4"><a href="#avaliar"><small>05</small><span class="mn-w"><span>Avaliar</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></li>
+  </ol>
+  <div class="mn-foot">
+    <div class="mn-langs" aria-label="Language"><b>PT</b><a href="/en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="/es/" hreflang="es" lang="es" data-lang="es">ES</a></div>
+    <a class="mn-dl" href="https://github.com/evilgreenIvo/ivo-live/releases/latest" target="_blank" rel="noopener">Baixar grátis<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="mn-band" aria-hidden="true"><div><span>IVO LIVE</span><em>Sem PC</em><span>Chat na tela</span><em>Live deitada e em pé</em><span>Avatar que fala</span><em>IA tira o ruído</em><span>Controle remoto</span><em>Grátis</em><span>IVO LIVE</span><em>Sem PC</em><span>Chat na tela</span><em>Live deitada e em pé</em><span>Avatar que fala</span><em>IA tira o ruído</em><span>Controle remoto</span><em>Grátis</em></div></div>
 </nav>
+<div class="mn-ring" aria-hidden="true"></div>
 
 <aside class="rail" aria-label="Atalhos">
   <a class="logo" href="#topo" aria-label="Topo"><img src="/assets/logo.webp" alt="" width="40" height="40"></a>
@@ -1412,21 +1474,44 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 90; pointer-event
 })();
 </script>
 <script>
-// Phone menu: opens from the button beside "Baixar"; a link, the X or Esc closes it.
+// Phone menu: opens like going live (a circle from the button, a signal ring, one tick of the phone, AO VIVO and a clock);
+// the stop, a link or Esc closes it back into the button.
 (function () {
-  var menu = document.getElementById('menu'), btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu'), btn = document.querySelector('.menu-btn'), ring = document.querySelector('.mn-ring');
   if (!menu || !btn) return;
+  var clock = document.getElementById('mnTime'), timer = 0, t0 = 0;
+  function at() {
+    var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    var far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    [menu, ring].forEach(function (el) { el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px'); });
+    menu.style.setProperty('--mr', Math.ceil(far + 20) + 'px');
+  }
+  function tick() { var s = Math.floor((Date.now() - t0) / 1000); clock.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
   function set(open) {
+    if (open) {
+      at();
+      ring.classList.remove('go'); void ring.offsetWidth; ring.classList.add('go');
+      if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+      t0 = Date.now(); tick(); clearInterval(timer); timer = setInterval(tick, 1000);
+    } else clearInterval(timer);
     menu.classList.toggle('open', open);
+    document.documentElement.classList.toggle('mn-lock', open);
     menu.setAttribute('aria-hidden', open ? 'false' : 'true');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) menu.querySelector('.menu-x').focus({ preventScroll: true }); else btn.focus({ preventScroll: true });
+    if (open) setTimeout(function () { menu.querySelector('.menu-x').focus({ preventScroll: true }); }, 60); else btn.focus({ preventScroll: true });
   }
   btn.addEventListener('click', function () { set(true); });
   menu.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
   menu.querySelector('.menu-x').addEventListener('click', function () { set(false); });
-  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+  menu.querySelectorAll('.mn-list a').forEach(function (a) { a.addEventListener('click', function () { a.classList.add('on'); setTimeout(function () { set(false); a.classList.remove('on'); }, 160); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('open')) set(false); });
+  // Tab stays inside the open menu.
+  menu.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = [].slice.call(menu.querySelectorAll('a, button')), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 })();
 </script>
 
