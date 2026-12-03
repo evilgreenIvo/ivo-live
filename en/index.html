@@ -142,7 +142,7 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 .vbox .vh { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
 .vbox .vh::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 14px var(--acid); }
 .player { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #050607; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(57,255,106,.10); }
-.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 .cover { position: absolute; inset: 0; overflow: hidden; display: block; cursor: pointer; color: var(--fg); text-decoration: none;
   background: radial-gradient(120% 130% at 86% 30%, rgba(57,255,106,.34), transparent 52%), radial-gradient(90% 120% at 10% 110%, rgba(178,107,255,.30), transparent 60%), linear-gradient(160deg, #0B0F0D, #050607 70%); }
 .cover .grid { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(57,255,106,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,106,.12) 1px, transparent 1px); background-size: 46px 46px; -webkit-mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); }
@@ -192,7 +192,7 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 .vbox .vh { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
 .vbox .vh::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 14px var(--acid); }
 .player { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #050607; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(57,255,106,.10); }
-.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
 .cover { position: absolute; inset: 0; overflow: hidden; display: block; cursor: pointer; color: var(--fg); text-decoration: none;
   background: radial-gradient(120% 130% at 86% 30%, rgba(57,255,106,.34), transparent 52%), radial-gradient(90% 120% at 10% 110%, rgba(178,107,255,.30), transparent 60%), linear-gradient(160deg, #0B0F0D, #050607 70%); }
 .cover .grid { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(57,255,106,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,106,.12) 1px, transparent 1px); background-size: 46px 46px; -webkit-mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); }
@@ -257,7 +257,7 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 <h1><span class="chrome">OBS-style streaming, on your Android phone</span></h1>
 <p class="lede">IVO LIVE streams and records your mobile games to YouTube, Twitch and Kick, straight from the phone. Scenes, sources, an audio mixer, transitions and filters work like they do in OBS, and nothing goes through a PC. The app comes in 13 languages, English included.</p>
 <p style="margin-top:34px"><a class="cta" href="https://github.com/evilgreenIvo/ivo-live/releases/latest">Download IVO LIVE free</a></p>
-<section class="vbox" aria-label="Video"><p class="vh">See it working</p><div class="player" data-id="S7GdKivQ9A0" data-start="0" data-title="Fiz o melhor app de live e gravação para Android"><a class="cover" href="https://www.youtube.com/watch?v=S7GdKivQ9A0" aria-label="Watch the video: An OBS on your phone: the app from the inside"><span class="grid"></span><img class="ph" src="../docs/en/principal.jpg" alt="" width="540" height="1122" loading="lazy"><span class="tx"><b>An OBS on your phone: the app from the inside</b><span>IVO LIVE on YouTube</span></span><span class="go">Watch</span><span class="len">3:45</span></a></div><ul class="chaps"><li><button type="button" data-t="0"><i>0:00</i>Why I made an OBS for the phone</button></li><li><button type="button" data-t="57"><i>0:57</i>Scenes and transitions</button></li><li><button type="button" data-t="83"><i>1:23</i>Sources: game, camera, text and filters</button></li><li><button type="button" data-t="130"><i>2:10</i>Automatic scene switch</button></li><li><button type="button" data-t="148"><i>2:28</i>PNGtuber avatar made with AI</button></li><li><button type="button" data-t="189"><i>3:09</i>What&#x27;s next</button></li></ul><p class="vnote">Audio in Portuguese. The video only loads from YouTube when you tap Watch.</p></section>
+<section class="vbox" aria-label="Video"><p class="vh">See it working</p><div class="player" data-src="/video/ivo-live-parte1.mp4" data-poster="/video/ivo-live-parte1.jpg" data-start="0" data-title="Fiz o melhor app de live e gravação para Android"><a class="cover" href="/video/ivo-live-parte1.mp4" aria-label="Watch the video: An OBS on your phone: the app from the inside"><span class="grid"></span><img class="ph" src="../docs/en/principal.jpg" alt="" width="540" height="1122" loading="lazy"><span class="tx"><b>An OBS on your phone: the app from the inside</b><span>IVO LIVE video</span></span><span class="go">Watch</span><span class="len">3:45</span></a></div><ul class="chaps"><li><button type="button" data-t="0"><i>0:00</i>Why I made an OBS for the phone</button></li><li><button type="button" data-t="57"><i>0:57</i>Scenes and transitions</button></li><li><button type="button" data-t="83"><i>1:23</i>Sources: game, camera, text and filters</button></li><li><button type="button" data-t="130"><i>2:10</i>Automatic scene switch</button></li><li><button type="button" data-t="148"><i>2:28</i>PNGtuber avatar made with AI</button></li><li><button type="button" data-t="189"><i>3:09</i>What&#x27;s next</button></li></ul><p class="vnote">Audio in Portuguese.</p></section>
 <h2>What it does</h2><ul><li>Scenes and sources: game, camera, images, text, browser, live chat, video and another phone.</li><li>Vertical and horizontal at the same time, live or recorded, on strong phones.</li><li>A PNGtuber avatar that opens its mouth when you talk.</li><li>AI noise reduction that runs on the phone, noise gate, compressor and equalizer.</li><li>Chat from Twitch and YouTube on screen, with no login, in six looks.</li><li>Another phone as a remote control, as a camera or as the phone you play on.</li><li>Recording up to 1440p and up to 120 frames per second, on phones that can.</li></ul>
 <figure><img src="../docs/en/principal.jpg" alt="The main screen: preview, scenes, sources and the Stream and Record buttons." width="540" height="1122" loading="lazy"><figcaption>The main screen: preview, scenes, sources and the Stream and Record buttons.</figcaption></figure>
 <h2>Step-by-step guides</h2>
@@ -361,19 +361,26 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 </script>
 <script>
 (function () {
-  // The video only comes from YouTube when someone asks for it.
+  // The video plays right here, from the site; it only starts loading when someone asks for it.
+  var q = +(new URLSearchParams(location.search).get('t') || -1);
   document.querySelectorAll('.vbox').forEach(function (box) {
-    var player = box.querySelector('.player'), id = player.dataset.id, chaps = box.querySelectorAll('.chaps button');
+    var player = box.querySelector('.player'), chaps = box.querySelectorAll('.chaps button'), v = null;
+    function mark(at) { chaps.forEach(function (c) { c.classList.toggle('on', c.dataset.t === String(at)); }); }
     function play(at) {
-      var f = document.createElement('iframe');
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.title = player.dataset.title;
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&hl=pt-BR&start=' + at;
-      player.replaceChildren(f);
-      chaps.forEach(function (c) { c.classList.toggle('on', c.dataset.t === String(at)); });
+      at = +at || 0;
+      if (!v) {
+        v = document.createElement('video');
+        v.controls = true; v.playsInline = true; v.preload = 'auto';
+        v.poster = player.dataset.poster || '';
+        v.setAttribute('aria-label', player.dataset.title);
+        v.addEventListener('loadedmetadata', function () { if (Math.abs(v.currentTime - at) > 1) v.currentTime = at; }, { once: true });
+        v.src = player.dataset.src + '#t=' + at;
+        player.replaceChildren(v);
+      } else { v.currentTime = at; }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      mark(at);
     }
+    if (q >= 0) { player.dataset.start = q; mark(q); }
     player.querySelector('.cover').addEventListener('click', function (e) { e.preventDefault(); play(player.dataset.start); });
     chaps.forEach(function (c) { c.addEventListener('click', function () { play(c.dataset.t); player.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
   });
@@ -381,19 +388,26 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 </script>
 <script>
 (function () {
-  // The video only comes from YouTube when someone asks for it.
+  // The video plays right here, from the site; it only starts loading when someone asks for it.
+  var q = +(new URLSearchParams(location.search).get('t') || -1);
   document.querySelectorAll('.vbox').forEach(function (box) {
-    var player = box.querySelector('.player'), id = player.dataset.id, chaps = box.querySelectorAll('.chaps button');
+    var player = box.querySelector('.player'), chaps = box.querySelectorAll('.chaps button'), v = null;
+    function mark(at) { chaps.forEach(function (c) { c.classList.toggle('on', c.dataset.t === String(at)); }); }
     function play(at) {
-      var f = document.createElement('iframe');
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.title = player.dataset.title;
-      f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&hl=en&start=' + at;
-      player.replaceChildren(f);
-      chaps.forEach(function (c) { c.classList.toggle('on', c.dataset.t === String(at)); });
+      at = +at || 0;
+      if (!v) {
+        v = document.createElement('video');
+        v.controls = true; v.playsInline = true; v.preload = 'auto';
+        v.poster = player.dataset.poster || '';
+        v.setAttribute('aria-label', player.dataset.title);
+        v.addEventListener('loadedmetadata', function () { if (Math.abs(v.currentTime - at) > 1) v.currentTime = at; }, { once: true });
+        v.src = player.dataset.src + '#t=' + at;
+        player.replaceChildren(v);
+      } else { v.currentTime = at; }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      mark(at);
     }
+    if (q >= 0) { player.dataset.start = q; mark(q); }
     player.querySelector('.cover').addEventListener('click', function (e) { e.preventDefault(); play(player.dataset.start); });
     chaps.forEach(function (c) { c.addEventListener('click', function () { play(c.dataset.t); player.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
   });
