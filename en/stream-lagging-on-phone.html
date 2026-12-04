@@ -1,0 +1,444 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stream lagging on your phone: why it happens and how to fix it</title>
+<meta name="description" content="Why your stream lags on the phone and how to fix it: low upload, 2.4 GHz Wi-Fi, unstable mobile data, an overloaded phone, and what to check first.">
+<link rel="canonical" href="https://ivolive.com/en/stream-lagging-on-phone.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ivolive.com/guias/live-travando-no-celular.html">
+<link rel="alternate" hreflang="en" href="https://ivolive.com/en/stream-lagging-on-phone.html">
+<link rel="alternate" hreflang="es" href="https://ivolive.com/es/directo-se-traba-en-el-celular.html">
+<link rel="alternate" hreflang="x-default" href="https://ivolive.com/en/stream-lagging-on-phone.html">
+<meta property="og:title" content="Stream lagging on your phone: why it happens and how to fix it">
+<meta property="og:description" content="Why your stream lags on the phone and how to fix it: low upload, 2.4 GHz Wi-Fi, unstable mobile data, an overloaded phone, and what to check first.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ivolive.com/en/stream-lagging-on-phone.html">
+<meta property="og:image" content="https://ivolive.com/docs/capa.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Stream lagging on your phone: why it happens and how to fix it", "description": "Why your stream lags on the phone and how to fix it: low upload, 2.4 GHz Wi-Fi, unstable mobile data, an overloaded phone, and what to check first.", "inLanguage": "en", "mainEntityOfPage": "https://ivolive.com/en/stream-lagging-on-phone.html", "image": "https://ivolive.com/docs/capa.png", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Person", "name": "EOEVIL", "url": "https://ivolive.com/en/about.html", "sameAs": ["https://www.instagram.com/eoevil1/", "https://github.com/evilgreenIvo"]}, "publisher": {"@type": "Organization", "name": "IVO LIVE", "url": "https://ivolive.com/", "logo": {"@type": "ImageObject", "url": "https://ivolive.com/assets/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IVO LIVE", "item": "https://ivolive.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Stream lagging on your phone: why it happens and how to fix it"}]}]}</script>
+
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6426161266572963"
+     crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root {
+  --void: #000000; --card: #0E0F12; --acid: #39FF6A; --violet: #B26BFF;
+  --fg: #F3F3F6; --muted: #9C9FAA; --line: rgba(255,255,255,.09);
+  --cyan: #00E5FF; --card2: #16171B;
+  --chrome: linear-gradient(180deg, #FFFFFF 0%, #F3F3F6 36%, #9A9CA8 54%, #E3E4EA 70%, #FFFFFF 100%);
+  --expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --display: "Syne", "Arial Black", "Helvetica Neue", sans-serif;
+  --body: "Space Grotesk", "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--void); }
+body { margin: 0; position: relative; isolation: isolate; overflow-x: clip; background: var(--void); color: var(--fg); font-family: var(--body); font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a { color: var(--acid); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: .02em; text-decoration: none; }
+.brand img { width: 36px; height: 36px; filter: drop-shadow(0 0 12px rgba(57,255,106,.6)); }
+/* the site's effects: film grain, moving lights behind the top, chrome title with a passing light */
+.grain { position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.lights { position: absolute; left: 0; right: 0; top: 0; height: 760px; z-index: -1; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.light { position: absolute; border-radius: 50%; will-change: transform; }
+.light.l1 { width: 120vw; height: 120vw; max-width: 1000px; max-height: 1000px; left: -45%; top: -55%;
+  background: radial-gradient(circle, rgba(57,255,106,.30) 0%, rgba(57,255,106,.08) 38%, transparent 66%); animation: f1 16s ease-in-out infinite alternate; }
+.light.l2 { width: 90vw; height: 90vw; max-width: 760px; max-height: 760px; left: 30%; top: -20%;
+  background: radial-gradient(circle, rgba(0,229,255,.16) 0%, rgba(0,229,255,.04) 42%, transparent 66%); animation: f2 21s ease-in-out infinite alternate; }
+.light.l3 { width: 120vw; height: 120vw; max-width: 1000px; max-height: 1000px; right: -55%; top: -10%;
+  background: radial-gradient(circle, rgba(178,107,255,.36) 0%, rgba(178,107,255,.1) 38%, transparent 66%); animation: f3 18s ease-in-out infinite alternate; }
+@keyframes f1 { to { transform: translate(14%, 10%) scale(1.08); } }
+@keyframes f2 { to { transform: translate(-20%, -12%) scale(.9); } }
+@keyframes f3 { to { transform: translate(-10%, -14%) scale(1.1); } }
+.chrome { background-image: linear-gradient(100deg, transparent 38%, rgba(255,255,255,.95) 50%, transparent 62%), var(--chrome);
+  background-size: 260% 100%, 100% 100%; background-position: 130% 0, 0 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 7s var(--expo) infinite;
+  filter: drop-shadow(0 0 22px rgba(255,255,255,.22)); }
+@keyframes sheen { 0%, 35% { background-position: 130% 0, 0 0; } 70%, 100% { background-position: -40% 0, 0 0; } }
+.cursor { position: fixed; left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 1.5px solid var(--acid); border-radius: 50%; pointer-events: none; z-index: 70; opacity: 0; transition: width .35s var(--expo), height .35s var(--expo), margin .35s var(--expo), background .3s, opacity .3s; }
+.cursor.on { opacity: 1; }
+.cursor.big { width: 60px; height: 60px; margin: -30px 0 0 -30px; background: rgba(57,255,106,.12); }
+.js .reveal { opacity: 0; transform: translateY(36px); transition: opacity 1s var(--expo), transform 1.1s var(--expo); }
+.js .reveal.in { opacity: 1; transform: none; }
+.back { color: var(--muted); font-size: 14px; }
+main { padding-block: 40px 56px; }
+.crumbs { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.crumbs a { color: var(--muted); }
+h1 { margin: 0 0 14px; font-family: var(--display); font-weight: 800; letter-spacing: -0.01em; font-size: clamp(1.9rem, 6.5vw, 2.8rem); line-height: 1.08; }
+.lede { font-size: 1.12rem; color: #E2E3E8; margin: 0 0 8px; }
+.need { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin: 24px 0 8px; }
+.need p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+.need ul { margin: 0; padding-left: 20px; }
+h2 { margin: 40px 0 10px; font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1.2; }
+h2 .n { box-shadow: 0 0 18px rgba(57,255,106,.6); display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-right: 10px; border-radius: 50%; background: var(--acid); color: #04140A; font-size: .95rem; vertical-align: 2px; }
+p, li { color: #D6D7DD; }
+p { margin: 0 0 14px; }
+ul { padding-left: 22px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+figure { margin: 18px 0 8px; text-align: center; }
+figure img { width: 100%; max-width: 300px; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 40px rgba(57,255,106,.14); }
+figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.tip { border-left: 3px solid var(--violet); background: var(--card); border-radius: 0 14px 14px 0; padding: 14px 18px; margin: 22px 0; }
+.tip p:last-child { margin: 0; }
+.cta { display: inline-block; margin-top: 8px; padding: 15px 24px; background: var(--acid); color: #000; font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 0 24px rgba(57,255,106,.55); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
+.cta:hover, .cta:focus-visible { transform: translateY(-3px); box-shadow: 0 0 44px rgba(57,255,106,.85); }
+.more { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; }
+.more h3 { margin: 0 0 12px; font-size: 1rem; color: var(--muted); font-weight: 500; }
+.cards { display: grid; gap: 12px; }
+.card { --x: 50%; --y: 0%; display: block; border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; text-decoration: none;
+  background: radial-gradient(320px circle at var(--x) var(--y), rgba(255,255,255,.08), transparent 60%), linear-gradient(160deg, var(--card2), var(--card) 60%);
+  transition: transform .6s var(--expo), border-color .4s; }
+.card b { display: block; color: var(--fg); font-size: 1.05rem; margin-bottom: 4px; }
+.card span { color: var(--muted); font-size: 15px; }
+.card:hover { transform: translateY(-3px); border-color: rgba(57,255,106,.45); }
+/* back to the top: a round logo that floats in once the page is scrolled (phones; computers have the rail's) */
+.totop { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 55;
+  width: 52px; height: 52px; padding: 0; border-radius: 50%; border: 1.5px solid var(--acid); background: rgba(0,0,0,.72);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); cursor: pointer;
+  box-shadow: 0 0 22px rgba(57,255,106,.45), 0 10px 30px rgba(0,0,0,.6);
+  opacity: 0; transform: translateY(18px) scale(.8); pointer-events: none;
+  transition: opacity .45s var(--expo), transform .6s var(--expo), box-shadow .4s; }
+.totop img { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.totop.on { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover, .totop:focus-visible { box-shadow: 0 0 36px rgba(57,255,106,.8), 0 10px 30px rgba(0,0,0,.6); }
+.totop:active { transform: scale(.92); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .cursor { display: none; }
+}
+footer { padding-block: 28px 40px; border-top: 1px solid var(--line); }
+.legal { color: #6A6D76; font-size: 12px; max-width: 72ch; margin: 0; }
+.legal a { color: #8A8D96; }
+
+/* tables, questions and the link to the video (search guides) */
+.tab { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.tab table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: 1rem; }
+.tab th, .tab td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tab tr:last-child td { border-bottom: 0; }
+.tab th { color: var(--acid); font-weight: 700; }
+.q h3 { margin: 22px 0 4px; font-size: 1.08rem; }
+.q p { margin-top: 0; }
+code { background: var(--card2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+
+/* the video: a cover of ours, the player only when asked for */
+.vbox { margin: 30px 0 14px; }
+.vbox .vh { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+.vbox .vh::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 14px var(--acid); }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #050607; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(57,255,106,.10); }
+.player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.cover { position: absolute; inset: 0; overflow: hidden; display: block; cursor: pointer; color: var(--fg); text-decoration: none;
+  background: radial-gradient(120% 130% at 86% 30%, rgba(57,255,106,.34), transparent 52%), radial-gradient(90% 120% at 10% 110%, rgba(178,107,255,.30), transparent 60%), linear-gradient(160deg, #0B0F0D, #050607 70%); }
+.cover .grid { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(57,255,106,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,106,.12) 1px, transparent 1px); background-size: 46px 46px; -webkit-mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); }
+.cover .ph { position: absolute; right: 8%; top: 9%; width: 27%; height: auto; margin: 0; border-radius: 20px; border: 5px solid #16191B; outline: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 60px rgba(0,0,0,.7), 0 0 50px rgba(57,255,106,.25); transform: perspective(900px) rotateY(-16deg) rotateX(4deg) rotate(3deg); transition: transform .8s var(--expo); }
+.cover .tx { position: absolute; left: 6%; top: 12%; width: 56%; }
+.cover .tx b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1rem, 3.5vw, 1.9rem); line-height: 1.1; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
+.cover .tx span { display: inline-block; margin-top: 10px; color: var(--acid); font-size: clamp(.78rem, 2.1vw, 1rem); }
+.cover .go { position: absolute; left: 6%; bottom: 11%; display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; border-radius: 999px; background: var(--acid); color: #04140A; font-weight: 700; font-size: clamp(.9rem, 2.4vw, 1.08rem); box-shadow: 0 0 34px rgba(57,255,106,.55); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
+.cover .go::before { content: ""; border-left: 15px solid #04140A; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+.cover .len { position: absolute; right: 14px; bottom: 12px; padding: 3px 9px; border-radius: 8px; background: rgba(0,0,0,.78); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.cover:hover .go { transform: scale(1.05); box-shadow: 0 0 54px rgba(57,255,106,.8); }
+.cover:hover .ph { transform: perspective(900px) rotateY(-8deg) rotateX(2deg) rotate(1deg) translateY(-6px); }
+.chaps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chaps li { margin: 0; }
+.chaps button { font: inherit; font-size: .92rem; color: var(--fg); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; text-align: left; transition: border-color .3s; }
+.chaps button i { font-style: normal; color: var(--acid); font-variant-numeric: tabular-nums; margin-right: 8px; }
+.chaps button:hover, .chaps button.on { border-color: var(--acid); }
+.vnote { margin: 10px 0 0; font-size: .86rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .player { border-radius: 16px; }
+  .cover .ph { right: 6%; top: 11%; width: 28%; border-radius: 13px; border-width: 3px; }
+  .cover .tx { width: 58%; left: 5%; top: 10%; }
+  .cover .go { left: 5%; bottom: 9%; padding: 9px 15px 9px 11px; }
+  .chaps { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .chaps button { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .cover .ph, .cover .go { transition: none; } }
+
+.langs { display: inline-flex; gap: 12px; align-items: center; font-size: .92rem; }
+.langs a { color: var(--muted); text-decoration: none; }
+.langs a:hover { color: var(--fg); }
+.langs b { color: var(--acid); font-weight: 700; }
+.bar .langs + .back { margin-left: 18px; }
+.bar .brand, .bar .back { white-space: nowrap; }
+@media (max-width: 480px) { .bar .langs + .back { display: none; } }
+
+.langbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; padding: 11px 52px 11px 16px; background: #0B1A11; border-bottom: 1px solid rgba(57,255,106,.35); font-size: .95rem; }
+.langbar[hidden] { display: none; }
+.langbar a { padding: 6px 16px; border-radius: 999px; background: var(--acid); color: #04140A; font-weight: 700; text-decoration: none; }
+.langbar button { position: absolute; right: 8px; top: 50%; width: 40px; height: 40px; margin-top: -20px; font: inherit; font-size: 1.3rem; line-height: 1; color: var(--fg); background: none; border: 0; cursor: pointer; }
+.top-right .langs { font-size: .86rem; margin-right: 6px; }
+@media (max-width: 480px) { .topbar .brand { font-size: 0; gap: 0; } }
+@media (max-width: 400px) { .top-right .langs { gap: 8px; margin-right: 0; } }
+
+/* the video: a cover of ours, the player only when asked for */
+.vbox { margin: 30px 0 14px; }
+.vbox .vh { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--muted); font-size: .95rem; }
+.vbox .vh::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 14px var(--acid); }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #050607; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(57,255,106,.10); }
+.player iframe, .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.cover { position: absolute; inset: 0; overflow: hidden; display: block; cursor: pointer; color: var(--fg); text-decoration: none;
+  background: radial-gradient(120% 130% at 86% 30%, rgba(57,255,106,.34), transparent 52%), radial-gradient(90% 120% at 10% 110%, rgba(178,107,255,.30), transparent 60%), linear-gradient(160deg, #0B0F0D, #050607 70%); }
+.cover .grid { position: absolute; inset: 0; opacity: .35; background-image: linear-gradient(rgba(57,255,106,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,106,.12) 1px, transparent 1px); background-size: 46px 46px; -webkit-mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); mask-image: radial-gradient(90% 90% at 80% 60%, #000, transparent 75%); }
+.cover .ph { position: absolute; right: 8%; top: 9%; width: 27%; height: auto; margin: 0; border-radius: 20px; border: 5px solid #16191B; outline: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 60px rgba(0,0,0,.7), 0 0 50px rgba(57,255,106,.25); transform: perspective(900px) rotateY(-16deg) rotateX(4deg) rotate(3deg); transition: transform .8s var(--expo); }
+.cover .tx { position: absolute; left: 6%; top: 12%; width: 56%; }
+.cover .tx b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1rem, 3.5vw, 1.9rem); line-height: 1.1; text-shadow: 0 4px 24px rgba(0,0,0,.6); }
+.cover .tx span { display: inline-block; margin-top: 10px; color: var(--acid); font-size: clamp(.78rem, 2.1vw, 1rem); }
+.cover .go { position: absolute; left: 6%; bottom: 11%; display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 14px; border-radius: 999px; background: var(--acid); color: #04140A; font-weight: 700; font-size: clamp(.9rem, 2.4vw, 1.08rem); box-shadow: 0 0 34px rgba(57,255,106,.55); transition: transform .5s var(--expo), box-shadow .5s var(--expo); }
+.cover .go::before { content: ""; border-left: 15px solid #04140A; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+.cover .len { position: absolute; right: 14px; bottom: 12px; padding: 3px 9px; border-radius: 8px; background: rgba(0,0,0,.78); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.cover:hover .go { transform: scale(1.05); box-shadow: 0 0 54px rgba(57,255,106,.8); }
+.cover:hover .ph { transform: perspective(900px) rotateY(-8deg) rotateX(2deg) rotate(1deg) translateY(-6px); }
+.chaps { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chaps li { margin: 0; }
+.chaps button { font: inherit; font-size: .92rem; color: var(--fg); background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; text-align: left; transition: border-color .3s; }
+.chaps button i { font-style: normal; color: var(--acid); font-variant-numeric: tabular-nums; margin-right: 8px; }
+.chaps button:hover, .chaps button.on { border-color: var(--acid); }
+.vnote { margin: 10px 0 0; font-size: .86rem; color: var(--muted); }
+@media (max-width: 560px) {
+  .player { border-radius: 16px; }
+  .cover .ph { right: 6%; top: 11%; width: 28%; border-radius: 13px; border-width: 3px; }
+  .cover .tx { width: 58%; left: 5%; top: 10%; }
+  .cover .go { left: 5%; bottom: 9%; padding: 9px 15px 9px 11px; }
+  .chaps { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .chaps button { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .cover .ph, .cover .go { transition: none; } }
+/* mobile_fix totop */
+@media (max-width: 979px) { body { padding-bottom: 80px; } }
+/* mobile_fix tables */
+@media (max-width: 560px) {
+  .tab { overflow: visible; }
+  .tab table { min-width: 0; }
+  .tab thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tab tbody tr { display: block; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .tab tbody tr:last-child { border-bottom: 0; }
+  .tab td { display: block; padding: 0; border: 0; }
+  .tab td + td { margin-top: 8px; }
+  .tab td::before { content: attr(data-h); display: block; margin-bottom: 2px; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--acid); opacity: .85; }
+  .tab td:first-child { font-weight: 600; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<button class="totop" type="button" aria-label="Back to top"><img src="../assets/logo.webp" alt="" width="52" height="52"></button>
+<div class="lights" aria-hidden="true"><span class="light l1"></span><span class="light l2"></span><span class="light l3"></span></div>
+<div class="langbar" id="langbar" hidden></div>
+<script>
+(function () {
+  var here = "en", other = {"pt": ["Esta página existe em português.", "Ver em português", "Fechar", "/guias/live-travando-no-celular.html", "pt-BR"], "es": ["Esta página está disponible en español.", "Ver en español", "Cerrar", "/es/directo-se-traba-en-el-celular.html", "es"]}, bar = document.getElementById('langbar'), want;
+  function keep(l) { try { localStorage.setItem('ivo-lang', l); } catch (e) {} }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-lang]'); if (a) keep(a.dataset.lang); });
+  try { want = localStorage.getItem('ivo-lang'); } catch (e) {}
+  if (!want) {
+    want = (navigator.language || '').slice(0, 2).toLowerCase();
+    if (want && want !== 'pt' && want !== 'es' && here === 'pt') want = 'en';
+  }
+  var o = other[want];
+  if (!o) return;
+  var t = document.createElement('span'), a = document.createElement('a'), x = document.createElement('button');
+  bar.lang = o[4]; t.textContent = o[0]; a.textContent = o[1]; a.href = o[3]; a.dataset.lang = want;
+  x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', o[2]);
+  x.addEventListener('click', function () { keep(here); bar.hidden = true; });
+  bar.append(t, a, x); bar.hidden = false;
+})();
+</script>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="../assets/logo.webp" alt="" width="36" height="36">IVO LIVE</a>
+    <span class="langs" aria-label="Language"><a href="/guias/live-travando-no-celular.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt">PT</a><b>EN</b><a href="/es/directo-se-traba-en-el-celular.html" hreflang="es" lang="es" data-lang="es">ES</a></span><a class="back" href="./">All guides</a>
+  </div>
+</header>
+<main class="wrap">
+<p class="crumbs"><a href="./">IVO LIVE</a> › Stream lagging on the phone</p>
+<h1><span class="chrome">Stream lagging on your phone: why it happens and how to fix it</span></h1>
+<p class="lede">"The stream is lagging" can be three different problems: your internet can't send fast enough, the phone can't build the picture in time, or the viewer's own internet is weak. Each one has its own sign and fix, so it's worth finding out which it is before changing everything.</p>
+<h2><span class="n">1</span>Find where the problem is</h2>
+<p>Record the screen while doing a test stream. If the recording is smooth and the stream stuttered, the problem is sending. If the recording stuttered too, it's the phone. If one viewer complains and everyone else is fine, it's probably their connection.</p>
+<p>The platform's dashboard helps as well. YouTube Studio shows stream health while you're live, and Twitch has Twitch Inspector, which shows whether your bitrate arrived steady.</p>
+<h2><span class="n">2</span>When it's your internet</h2>
+<p>The most common cause is a bitrate higher than your upload. If the stream sends 6 Mbps and your real upload is 5, it will always stutter, no matter what else you do. The article on <a href="bitrate-for-phone-streaming.html">which bitrate to use</a> shows how to measure and what to pick.</p>
+<p>On Wi-Fi, use the 5 GHz network if you play close to the router. It's faster and gets less interference. The 2.4 GHz network reaches farther but shares the air with neighbors, microwaves and Bluetooth, and swings a lot more.</p>
+<p>Look at the rest of the house too. Photo backups to the cloud, a game download or someone sending files all use the same upload, which on home plans is often small.</p>
+<p>On mobile data, the signal changes when you move and when the local tower gets busy, at night or during events. One more bar makes a difference: near a window is usually better than the middle of the house.</p>
+<h2><span class="n">3</span>When it's the phone</h2>
+<p>Building the stream uses the processor and the graphics chip alongside the game. The sign is the recording stuttering too, or the game dropping frames as soon as you go live.</p>
+<p>The biggest relief is lowering the stream from 60 to 30 fps. After that, take heavy things out of the scene, like a browser page or a background video, and close apps running in the background. Also check whether the phone is hot: when it's hot, it slows itself down for protection. The article on <a href="phone-overheating-while-streaming.html">a phone overheating while streaming</a> explains what to do.</p>
+<h2><span class="n">4</span>When it's the viewer</h2>
+<p>If the dashboard shows your picture arriving fine and only a few people complain, the quality they picked may be too high for their connection. On YouTube they can lower it in the player's gear menu. On Twitch that only works if the channel has quality options, which not every channel gets. That's why a modest bitrate helps people watching on mobile data.</p>
+<div class="tip"><p>Before an important stream, do 5 minutes of test streaming in the same place and at the same hour you'll be playing. On YouTube, use an unlisted stream.</p></div>
+
+<p style="margin-top:34px"><a class="cta" href="https://github.com/evilgreenIvo/ivo-live/releases/latest">Download IVO LIVE free</a></p>
+<div class="more"><h3>Read next</h3><div class="cards"><a class="card" href="bitrate-for-phone-streaming.html"><b>What bitrate and resolution to use when streaming from your phone</b><span>How much to use on YouTube, Twitch and Kick, and when 720p looks better.</span></a><a class="card" href="phone-overheating-while-streaming.html"><b>Phone overheating while streaming: what to do</b><span>Charger, case, brightness and quality: what heats it up most.</span></a><a class="card" href="before-your-first-phone-stream.html"><b>What to check before your first stream from your phone</b><span>Internet, battery, Do Not Disturb, sound and a test stream.</span></a></div></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="legal">IVO LIVE is an app to stream and record on Android. <a href="../privacidade.html">Privacy</a> · <a href="/en/about.html">About</a> · <a href="/en/contact.html">Contact</a> · <a href="../termos.html">Terms (Portuguese)</a>. YouTube, Twitch, Kick, OBS and Stream Deck are trademarks of their owners; IVO LIVE has no connection with them.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Things rise into place as they scroll in (the page is complete without this).
+  var items = document.querySelectorAll('main h2, main figure, main .tip, main .need, main .card, main .cta');
+  items.forEach(function (el) { el.classList.add('reveal'); });
+  if ('IntersectionObserver' in window && !calm) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else { items.forEach(function (el) { el.classList.add('in'); }); }
+  // A soft light that follows the finger or the mouse over each card.
+  document.querySelectorAll('.card').forEach(function (c) {
+    function at(e) { var r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
+    c.addEventListener('pointermove', at); c.addEventListener('pointerdown', at);
+  });
+  // Back to the top, fluidly: a long, soft curve (eases in, glides, settles) timed by the distance, that a
+  // finger or the wheel can interrupt. The floating logo rises with the page and fades; on arrival the
+  // lights at the top pulse and the title settles into place. The logo (rail, header) and the button use it.
+  (function () {
+    var btn = document.querySelector('.totop');
+    var running = 0;
+    // Smooth both ways (no jolt at the start, a long glide into the top).
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function stop() { running = 0; document.documentElement.style.scrollBehavior = ''; }
+    function arrive() {
+      var spring = 'cubic-bezier(.19, 1, .22, 1)';
+      var title = document.querySelector('.title, main h1');
+      if (title && title.animate) title.animate([
+        { transform: 'translateY(34px) scale(.965)', filter: 'blur(8px)', opacity: .35 },
+        { transform: 'none', filter: 'blur(0)', opacity: 1 }], { duration: 1100, easing: spring });
+      var lights = document.querySelector('.lights');
+      if (lights && lights.animate) lights.animate([
+        { filter: 'brightness(1)' }, { filter: 'brightness(1.9) saturate(1.3)' }, { filter: 'brightness(1)' }],
+        { duration: 1400, easing: 'ease-out' });
+    }
+    function up(e) {
+      if (e) e.preventDefault();
+      var from = window.scrollY || document.documentElement.scrollTop;
+      if (from < 2) return;
+      // With reduced motion asked for, a short, plain glide (no jump that loses the reader, no extras).
+      // The button goes up with the page and fades away.
+      if (!calm && btn && btn.animate && btn.classList.contains('on')) btn.animate([
+        { transform: 'none', opacity: 1 }, { transform: 'translateY(-14px) scale(1.08)', opacity: 1, offset: .18 },
+        { transform: 'translateY(-55vh) scale(.55)', opacity: 0 }], { duration: 900, easing: 'cubic-bezier(.55, 0, .3, 1)' });
+      // (The page's own smooth scrolling would fight a frame-by-frame scroll.)
+      document.documentElement.style.scrollBehavior = 'auto';
+      var dur = calm ? Math.min(650, Math.max(380, 300 + from * 0.08)) : Math.min(1700, Math.max(950, 650 + from * 0.22));
+      var t0 = performance.now(), id = ++running, landed = false;
+      (function step(now) {
+        if (id !== running) return;
+        var k = Math.min(1, (now - t0) / dur);
+        window.scrollTo(0, Math.round(from * (1 - ease(k))));
+        // The title starts settling just before the page stops, so the two motions blend.
+        if (!calm && !landed && k > .78) { landed = true; arrive(); }
+        if (k < 1) requestAnimationFrame(step); else stop();
+      })(t0);
+    }
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, function () { if (running) stop(); }, { passive: true }); });
+    document.querySelectorAll('a[href="#topo"], .totop').forEach(function (a) { a.addEventListener('click', up); });
+    window.__ivoUp = up;
+    if (btn) {
+      var shown = false, tick = false, lastY = 0, goingUp = false;
+      window.addEventListener('scroll', function () {
+        if (tick) return; tick = true;
+        requestAnimationFrame(function () {
+          // On a phone it would sit on the text being read: away going down, back going up or at the end.
+          var y = window.scrollY || 0, d = y - lastY;
+          if (Math.abs(d) > 8) { goingUp = d < 0; lastY = y; }
+          var end = y + window.innerHeight > document.documentElement.scrollHeight - 160;
+          var on = y > 520 && (goingUp || end || window.innerWidth >= 980);
+          if (on !== shown) { shown = on; btn.classList.toggle('on', on); }
+          tick = false;
+        });
+      }, { passive: true });
+    }
+  })();
+
+  // The ring that follows the mouse (not on touch screens).
+  if (!calm && window.matchMedia('(pointer: fine)').matches) {
+    var ring = document.querySelector('.cursor'), tx = 0, ty = 0, x = 0, y = 0;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY; ring.classList.add('on');
+      ring.classList.toggle('big', !!e.target.closest('a, button, .card'));
+    });
+    document.addEventListener('pointerleave', function () { ring.classList.remove('on'); });
+    (function loop() { x += (tx - x) * .2; y += (ty - y) * .2; ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; requestAnimationFrame(loop); })();
+  }
+})();
+</script>
+<script>
+(function () {
+  // The video plays right here, from the site; it only starts loading when someone asks for it.
+  var q = +(new URLSearchParams(location.search).get('t') || -1);
+  document.querySelectorAll('.vbox').forEach(function (box) {
+    var player = box.querySelector('.player'), chaps = box.querySelectorAll('.chaps button'), v = null;
+    function mark(at) { chaps.forEach(function (c) { c.classList.toggle('on', c.dataset.t === String(at)); }); }
+    function play(at) {
+      at = +at || 0;
+      if (!v) {
+        v = document.createElement('video');
+        v.controls = true; v.playsInline = true; v.preload = 'auto';
+        v.poster = player.dataset.poster || '';
+        v.setAttribute('aria-label', player.dataset.title);
+        v.addEventListener('loadedmetadata', function () { if (Math.abs(v.currentTime - at) > 1) v.currentTime = at; }, { once: true });
+        v.src = player.dataset.src + '#t=' + at;
+        player.replaceChildren(v);
+      } else { v.currentTime = at; }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      mark(at);
+    }
+    if (q >= 0) { player.dataset.start = q; mark(q); }
+    player.querySelector('.cover').addEventListener('click', function (e) { e.preventDefault(); play(player.dataset.start); });
+    chaps.forEach(function (c) { c.addEventListener('click', function () { play(c.dataset.t); player.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
+  });
+})();
+</script>
+<script>
+(function () {
+  // The video plays right here, from the site; it only starts loading when someone asks for it.
+  var q = +(new URLSearchParams(location.search).get('t') || -1);
+  document.querySelectorAll('.vbox').forEach(function (box) {
+    var player = box.querySelector('.player'), chaps = box.querySelectorAll('.chaps button'), v = null;
+    function mark(at) { chaps.forEach(function (c) { c.classList.toggle('on', c.dataset.t === String(at)); }); }
+    function play(at) {
+      at = +at || 0;
+      if (!v) {
+        v = document.createElement('video');
+        v.controls = true; v.playsInline = true; v.preload = 'auto';
+        v.poster = player.dataset.poster || '';
+        v.setAttribute('aria-label', player.dataset.title);
+        v.addEventListener('loadedmetadata', function () { if (Math.abs(v.currentTime - at) > 1) v.currentTime = at; }, { once: true });
+        v.src = player.dataset.src + '#t=' + at;
+        player.replaceChildren(v);
+      } else { v.currentTime = at; }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      mark(at);
+    }
+    if (q >= 0) { player.dataset.start = q; mark(q); }
+    player.querySelector('.cover').addEventListener('click', function (e) { e.preventDefault(); play(player.dataset.start); });
+    chaps.forEach(function (c) { c.addEventListener('click', function () { play(c.dataset.t); player.scrollIntoView({ block: 'center', behavior: 'smooth' }); }); });
+  });
+})();
+</script>
+</body>
+</html>
