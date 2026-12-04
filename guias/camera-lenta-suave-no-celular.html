@@ -7,20 +7,20 @@ layout: null
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Câmera lenta suave no celular com IA (sem engasgar)</title>
-<meta name="description" content="Por que a câmera lenta engasga num vídeo de 30 ou 60 FPS e como o IVO CUT cria os quadros do meio com IA, na placa de vídeo do celular, para ela ficar lisa.">
+<meta name="description" content="Passo a passo com prints: deixe um trecho em câmera lenta no IVO CUT e ligue a IA que cria os quadros do meio. Câmera lenta lisa no celular, sem engasgar.">
 <link rel="canonical" href="https://ivolive.com/guias/camera-lenta-suave-no-celular.html">
 <link rel="alternate" hreflang="pt-BR" href="https://ivolive.com/guias/camera-lenta-suave-no-celular.html">
 <link rel="alternate" hreflang="en" href="https://ivolive.com/en/smooth-slow-motion-on-phone.html">
 <link rel="alternate" hreflang="es" href="https://ivolive.com/es/camara-lenta-suave-en-el-celular.html">
 <link rel="alternate" hreflang="x-default" href="https://ivolive.com/en/smooth-slow-motion-on-phone.html">
 <meta property="og:title" content="Câmera lenta suave no celular com IA (sem engasgar)">
-<meta property="og:description" content="Por que a câmera lenta engasga num vídeo de 30 ou 60 FPS e como o IVO CUT cria os quadros do meio com IA, na placa de vídeo do celular, para ela ficar lisa.">
+<meta property="og:description" content="Passo a passo com prints: deixe um trecho em câmera lenta no IVO CUT e ligue a IA que cria os quadros do meio. Câmera lenta lisa no celular, sem engasgar.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ivolive.com/guias/camera-lenta-suave-no-celular.html">
 <meta property="og:image" content="https://ivolive.com/docs/capa.png">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Câmera lenta suave no celular com IA", "description": "Por que a câmera lenta engasga num vídeo de 30 ou 60 FPS e como o IVO CUT cria os quadros do meio com IA, na placa de vídeo do celular, para ela ficar lisa.", "inLanguage": "pt-BR", "mainEntityOfPage": "https://ivolive.com/guias/camera-lenta-suave-no-celular.html", "image": "https://ivolive.com/docs/capa.png", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "IVO LIVE", "url": "https://ivolive.com/"}, "publisher": {"@type": "Organization", "name": "IVO LIVE", "logo": {"@type": "ImageObject", "url": "https://ivolive.com/assets/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IVO LIVE", "item": "https://ivolive.com/"}, {"@type": "ListItem", "position": 2, "name": "Guias", "item": "https://ivolive.com/guias/"}, {"@type": "ListItem", "position": 3, "name": "Câmera lenta suave no celular com IA"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Câmera lenta suave no celular com IA", "description": "Passo a passo com prints: deixe um trecho em câmera lenta no IVO CUT e ligue a IA que cria os quadros do meio. Câmera lenta lisa no celular, sem engasgar.", "inLanguage": "pt-BR", "mainEntityOfPage": "https://ivolive.com/guias/camera-lenta-suave-no-celular.html", "image": "https://ivolive.com/guias/img/cut-pt-09.webp", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "IVO LIVE", "url": "https://ivolive.com/"}, "publisher": {"@type": "Organization", "name": "IVO LIVE", "logo": {"@type": "ImageObject", "url": "https://ivolive.com/assets/logo.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IVO LIVE", "item": "https://ivolive.com/"}, {"@type": "ListItem", "position": 2, "name": "Guias", "item": "https://ivolive.com/guias/"}, {"@type": "ListItem", "position": 3, "name": "Câmera lenta suave no celular com IA"}]}]}</script>
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" href="../assets/logo.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6426161266572963"
@@ -235,21 +235,43 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 <main class="wrap">
 <p class="crumbs"><a href="./">Guias</a> › A IA desenha os quadros do meio: devagar e sem engasgar.</p>
 <h1><span class="chrome">Câmera lenta suave no celular com IA</span></h1>
-<p class="lede">A câmera lenta engasga porque o vídeo tem poucos quadros. Em 0,25x, um vídeo de 30 FPS passa a mostrar só 7 ou 8 quadros diferentes por segundo, e cada um fica repetido na tela. A câmera lenta suave do IVO CUT usa uma IA que desenha os quadros que faltam entre um e outro, então o movimento continua liso mesmo bem devagar.</p>
-<div class="need"><p>Você vai precisar de</p><ul><li>O IVO LIVE 0.72 ou mais novo.</li><li>Internet na primeira vez: a IA (de 10 a 21 MB) é baixada uma vez só.</li><li>Um celular recente ajuda: quando a placa de vídeo é compatível, a IA roda nela, bem mais rápido.</li></ul></div>
-<h2><span class="n">1</span>Selecione o trecho</h2>
-<p>No IVO CUT, toque no trecho que vai ficar lento. Se for só um pedaço, use <b>Cortar</b> antes para separar esse pedaço do resto.</p>
-<h2><span class="n">2</span>Escolha a velocidade</h2>
-<p>Toque em <b>Velocidade</b> e escolha 0,75x, 0,5x ou 0,25x. A mesma tela acelera até 4x. A voz mantém o tom em qualquer velocidade.</p>
-<h2><span class="n">3</span>Ligue a câmera lenta suave</h2>
-<p>Na mesma tela, ligue <b>Câmera lenta suave (IA)</b>. A prévia continua mostrando a câmera lenta normal, porque a suave é feita na hora de salvar.</p>
-<h2><span class="n">4</span>Salve</h2>
-<p>Toque em <b>Salvar vídeo</b>. Antes de montar o vídeo, o app cria os quadros novos e mostra o andamento ("Criando a câmera lenta suave"). Num Galaxy S23, uns 200 quadros novos levaram menos de um minuto. O resultado fica guardado, então salvar de novo o mesmo trecho não refaz tudo.</p>
+<p class="lede">Câmera lenta comum engasga porque o vídeo tem poucos quadros por segundo. Em 0,25x, um vídeo de 30 FPS mostra só uns 7 quadros diferentes por segundo, e cada um fica parado na tela. A câmera lenta suave do IVO CUT usa uma IA que desenha os quadros que faltam, e o movimento continua liso.</p>
+<div class="need"><p>Você vai precisar de</p><ul><li>O IVO LIVE 0.72 ou mais novo.</li><li>Internet na primeira vez: a IA (de 10 a 21 MB) é baixada uma vez só.</li><li>Um vídeo aberto no IVO CUT. Se ainda não sabe abrir, veja o <a href="editor-de-video-no-celular-sem-marca-dagua.html">guia do editor</a>.</li></ul></div>
+<div class="need"><p>Palavras do editor</p><ul>
+<li><b>Linha do tempo</b>: a faixa embaixo do vídeo, com as fotinhos dele e a onda do som. Arraste para os lados para andar pelo vídeo.</li>
+<li><b>Linha branca</b>: a linha fixa no meio da linha do tempo. O que está embaixo dela é o que aparece na tela de cima.</li>
+<li><b>Trecho</b>: um pedaço do vídeo na linha do tempo. Tocando nele, ele fica com uma borda verde: está selecionado.</li>
+<li><b>Camada</b>: algo por cima do vídeo, como uma imagem, outro vídeo ou um texto.</li>
+<li><b>Chave</b>: um ponto no tempo que guarda o zoom e a posição daquele momento.</li>
+<li><b>9:16</b>: o formato em pé do TikTok, Reels e Shorts. O 16:9 é o deitado, como na TV.</li>
+</ul></div>
+<h2><span class="n">1</span>Separe o pedaço que vai ficar lento</h2>
+<p>Se só um pedaço vai ficar lento, ponha a linha branca onde ele começa e toque em <b>Cortar</b>. Faça o mesmo onde ele termina. Agora esse pedaço é um trecho separado.</p>
+<h2><span class="n">2</span>Selecione o trecho</h2>
+<p>Toque nele na linha do tempo. Ele fica com a borda verde.</p>
+<figure><img src="/guias/img/cut-pt-05.webp" alt="Trecho selecionado com borda verde na linha do tempo." width="540" height="1115" loading="lazy"><figcaption>Trecho selecionado com borda verde na linha do tempo.</figcaption></figure>
+<h2><span class="n">3</span>Abra Velocidade</h2>
+<p>Na barra de baixo, arraste para o lado até achar <b>Velocidade</b> e toque nela.</p>
+<h2><span class="n">4</span>Escolha a velocidade</h2>
+<p>Toque em <b>0,25x</b> (bem lento), <b>0,50x</b> ou <b>0,75x</b>. A mesma tela acelera até 4x. A voz mantém o tom.</p>
+<h2><span class="n">5</span>Ligue a IA</h2>
+<p>Logo abaixo aparece <b>Câmera lenta suave (IA)</b>. Toque na chavinha para ligar.</p>
+<figure><img src="/guias/img/cut-pt-09.webp" alt="Tela Velocidade com 0,25x escolhido e a chavinha Câmera lenta suave (IA) ligada, ambos destacados." width="540" height="540" loading="lazy"><figcaption>Tela Velocidade com 0,25x escolhido e a chavinha Câmera lenta suave (IA) ligada, ambos destacados.</figcaption></figure>
+<p>A prévia continua mostrando a câmera lenta comum. A suave é feita na hora de salvar.</p>
+<h2><span class="n">6</span>Salve</h2>
+<p>Toque em <b>Salvar</b> e em <b>Salvar no celular</b>. Antes de montar o vídeo, o app cria os quadros novos e mostra o andamento. Num Galaxy S23, uns 200 quadros novos levaram menos de um minuto.</p>
+<figure><img src="/guias/img/cut-pt-14.webp" alt="Tela Salvar vídeo com o botão Salvar no celular destacado." width="540" height="738" loading="lazy"><figcaption>Tela Salvar vídeo com o botão Salvar no celular destacado.</figcaption></figure>
+<div class="tip"><p><b>Não apareceu?</b></p><ul>
+<li><b>Não vejo Câmera lenta suave (IA)</b>: ela só aparece depois que você escolhe uma velocidade menor que 1x.</li>
+<li><b>Não vejo Velocidade</b>: toque no trecho primeiro, e arraste a barra de baixo para o lado.</li>
+<li><b>A prévia não ficou suave</b>: é assim mesmo. A suave só existe no vídeo salvo.</li>
+<li><b>Deu erro ao baixar a IA</b>: na primeira vez precisa de internet. Ligue o Wi-Fi ou os dados e salve de novo.</li>
+</ul></div>
 <h2>Perguntas comuns</h2><div class="q">
-<h3>Por que a prévia não mostra a câmera lenta suave?</h3><p>Criar os quadros leva alguns segundos para cada trecho, e a prévia tem que responder na hora. Por isso a suave só é feita ao salvar.</p>
 <h3>Preciso de internet sempre?</h3><p>Não. Só na primeira vez, para baixar a IA. Depois funciona sem internet.</p>
-<h3>E se o meu celular não tiver a placa de vídeo compatível?</h3><p>Funciona do mesmo jeito, no processador. Só demora mais.</p>
-<h3>Em que tipo de cena ela fica melhor?</h3><p>Em movimento contínuo: uma jogada, um carro, uma câmera passando. Uma troca brusca de cena no meio do trecho pode sair borrada no ponto da troca, então corte antes dela.</p>
+<h3>E se o meu celular for mais simples?</h3><p>Funciona do mesmo jeito. Quando a placa de vídeo do celular não é compatível, a IA roda no processador e só demora mais.</p>
+<h3>Em que tipo de cena fica melhor?</h3><p>Em movimento contínuo: uma jogada, um carro, a câmera passando. Uma troca brusca de cena no meio do trecho pode sair borrada nesse ponto, então corte antes dela.</p>
+<h3>Salvar de novo refaz tudo?</h3><p>Não. O resultado fica guardado, e salvar o mesmo trecho de novo é rápido.</p>
 </div>
 <p style="margin-top:34px"><a class="cta" href="https://github.com/evilgreenIvo/ivo-live/releases/latest">Baixar o IVO LIVE grátis</a></p>
 <div class="more"><h3>Outros guias</h3><div class="cards"><a class="card" href="editor-de-video-no-celular-sem-marca-dagua.html"><b>Editor de vídeo no celular sem marca d'água</b><span>Cortar, juntar, camadas, texto e música no IVO CUT.</span></a><a class="card" href="cortes-de-live-para-tiktok.html"><b>Como fazer cortes da sua live para TikTok e Reels</b><span>Marque o momento na hora e salve em pé, pronto para postar.</span></a><a class="card" href="live-no-celular.html"><b>Como fazer live pelo celular jogando</b><span>Do zero até a primeira live no YouTube, na Twitch ou na Kick.</span></a><a class="card" href="live-vertical-e-horizontal.html"><b>Live vertical e horizontal ao mesmo tempo pelo celular</b><span>Duas lives de uma vez: a deitada e a em pé, sem PC.</span></a></div></div>
