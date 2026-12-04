@@ -9,6 +9,10 @@ layout: null
 <title>Como fazer live no YouTube sem ter 50 inscritos (pelo celular)</title>
 <meta name="description" content="Os 50 inscritos são exigidos só para a live pelo app do YouTube. Pela chave de transmissão não tem mínimo: veja como ativar e transmitir do celular.">
 <link rel="canonical" href="https://ivolive.com/guias/live-sem-50-inscritos.html">
+<link rel="alternate" hreflang="pt-BR" href="https://ivolive.com/guias/live-sem-50-inscritos.html">
+<link rel="alternate" hreflang="en" href="https://ivolive.com/en/go-live-without-50-subscribers.html">
+<link rel="alternate" hreflang="es" href="https://ivolive.com/es/directo-sin-50-suscriptores.html">
+<link rel="alternate" hreflang="x-default" href="https://ivolive.com/en/go-live-without-50-subscribers.html">
 <meta property="og:title" content="Como fazer live no YouTube sem ter 50 inscritos (pelo celular)">
 <meta property="og:description" content="Os 50 inscritos são exigidos só para a live pelo app do YouTube. Pela chave de transmissão não tem mínimo: veja como ativar e transmitir do celular.">
 <meta property="og:type" content="article">
@@ -205,7 +209,7 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 <div class="langbar" id="langbar" hidden></div>
 <script>
 (function () {
-  var here = "pt", other = {}, bar = document.getElementById('langbar'), want;
+  var here = "pt", other = {"en": ["This page is available in English.", "View in English", "Close", "/en/go-live-without-50-subscribers.html", "en"], "es": ["Esta página está disponible en español.", "Ver en español", "Cerrar", "/es/directo-sin-50-suscriptores.html", "es"]}, bar = document.getElementById('langbar'), want;
   function keep(l) { try { localStorage.setItem('ivo-lang', l); } catch (e) {} }
   document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-lang]'); if (a) keep(a.dataset.lang); });
   try { want = localStorage.getItem('ivo-lang'); } catch (e) {}
@@ -225,7 +229,7 @@ code { background: var(--card2); border: 1px solid var(--line); border-radius: 6
 <header>
   <div class="wrap bar">
     <a class="brand" href="../"><img src="../assets/logo.webp" alt="" width="36" height="36">IVO LIVE</a>
-    <span class="langs" aria-label="Language"><b>PT</b><a href="/en/" lang="en" data-lang="en">EN</a><a href="/es/" lang="es" data-lang="es">ES</a></span><a class="back" href="./">Todos os guias</a>
+    <span class="langs" aria-label="Language"><b>PT</b><a href="/en/go-live-without-50-subscribers.html" hreflang="en" lang="en" data-lang="en">EN</a><a href="/es/directo-sin-50-suscriptores.html" hreflang="es" lang="es" data-lang="es">ES</a></span><a class="back" href="./">Todos os guias</a>
   </div>
 </header>
 <main class="wrap">
