@@ -117,6 +117,8 @@ img, video { max-width: 100%; height: auto; display: block; }
 }
 .status i { width: 6px; height: 6px; border-radius: 50%; background: var(--acid); box-shadow: 0 0 10px var(--acid); animation: blink 1.6s ease-in-out infinite; }
 @keyframes blink { 50% { opacity: .2; } }
+.now-row { margin-bottom: 10px; }
+.now-row[hidden] { display: none; }
 .title {
   margin: 22px 0 0; font-family: var(--display); font-weight: 800; text-transform: uppercase;
   line-height: .84; letter-spacing: -0.03em; font-size: clamp(4.6rem, 25vw, 13rem);
@@ -833,6 +835,7 @@ main.wrap { max-width: 700px; }
   </div>
   <div class="hero-in hero-split wrap" id="heroIn">
     <div class="hero-copy">
+      <div class="now-row" id="now" hidden><span class="status"><i></i><span id="nowT"></span></span></div>
       <span class="status"><i></i><span id="ver">Android // online</span></span>
       <h1 class="title glow" aria-label="IVO LIVE"><span class="chrome">IVO</span><span class="chrome">LIVE</span></h1>
       <p class="lede">O estúdio de live inteiro <b>no seu celular</b>. Cenas, mixer, chat da live, filtros e live no YouTube, Twitch e Kick, sem PC.</p>
@@ -1372,6 +1375,14 @@ main.wrap { max-width: 700px; }
     b.querySelector('span').textContent = v.muted ? 'Ligar som' : 'Desligar som';
     b.setAttribute('aria-pressed', String(!v.muted));
   });
+
+  // How many people used the app today (IVO LIVE's Analytics, through the IVO CREATORS server); none: no line.
+  fetch('https://ivo-creators.ivo-creators.workers.dev/v1/site/now')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (!j || !(j.users > 0)) return;
+      document.getElementById('nowT').textContent = j.users + ' ' + (j.users === 1 ? 'pessoa usando o IVO LIVE agora' : 'pessoas usando o IVO LIVE agora');
+      document.getElementById('now').hidden = false; })
+    .catch(function () {});
 
   // The newest version's number, when the page can ask GitHub.
   fetch('https://api.github.com/repos/evilgreenIvo/ivo-live/releases/latest')
