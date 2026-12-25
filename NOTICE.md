@@ -16,7 +16,7 @@ O IVO LIVE usa estas partes de terceiros, cada uma com a sua licença:
 | [HiddenApiBypass](https://github.com/LSPosed/AndroidHiddenApiBypass), do LSPosed | Funções do sistema que o Android esconde | Apache 2.0 |
 | [Backdrop (Liquid Glass)](https://github.com/Kyant0/AndroidLiquidGlass), de Kyant | Efeito de lente das barras de vidro (Modo AERO) | Apache 2.0 |
 
-O VTuber 2D lê os arquivos do [Inochi2D](https://inochi2d.com), sob a licença BSD de 2 cláusulas. Os personagens 2D prontos, Aka e Midori, são de seagetch, com a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sem alterações.
+O VTuber 2D lê os arquivos do [Inochi2D](https://inochi2d.com), sob a licença BSD de 2 cláusulas. Os personagens 2D prontos, Aka e Midori, são de seagetch, com a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), sem alterações. O recorte de pessoa do IVO 3D usa o [MODNet](https://github.com/ZHKKKe/MODNet), sob a licença Apache 2.0.
 
 O texto completo das licenças das IAs, da fonte e do efeito de vidro vai dentro do app, na pasta `assets`.
 
