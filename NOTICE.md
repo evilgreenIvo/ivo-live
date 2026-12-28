@@ -10,6 +10,8 @@ O IVO LIVE usa estas partes de terceiros, cada uma com a sua licença:
 | MediaPipe Selfie Segmentation, do Google (conversão ONNX: onnx-community) | Recortar a pessoa (efeitos de fundo da câmera) | Apache 2.0 |
 | MediaPipe BlazeFace, do Google (conversão ONNX: fernandotonon) | Achar o rosto (Seguir rosto) | Apache 2.0 |
 | [Barlow](https://github.com/jpt/barlow), de Jeremy Tribby | Fonte das letras | SIL Open Font License 1.1 |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), da JetBrains | Letra do apelido no IVO CREATORS | SIL Open Font License 1.1 |
+| [Simple Icons](https://github.com/simple-icons/simple-icons) | Símbolos das plataformas no perfil | CC0 1.0 |
 | [Material Icons](https://github.com/google/material-design-icons), do Google | Ícones | Apache 2.0 |
 | [AndroidX](https://developer.android.com/jetpack/androidx), do Google | Bibliotecas do Android | Apache 2.0 |
 | [Shizuku](https://github.com/RikkaApps/Shizuku-API), da RikkaApps | Acesso extra opcional (Medidor de FPS sem root) | Apache 2.0 |
