@@ -1,0 +1,198 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Política de privacidad · IVO LIVE</title>
+<meta name="description" content="Cómo el sitio y la app IVO LIVE tratan tus datos: la app no tiene anuncios ni pide cuenta; el sitio muestra anuncios de Google, que usan cookies.">
+<link rel="canonical" href="https://ivolive.com/es/privacidad.html">
+<link rel="alternate" hreflang="pt" href="https://ivolive.com/privacidade.html">
+<link rel="alternate" hreflang="en" href="https://ivolive.com/en/privacy.html">
+<link rel="alternate" hreflang="es" href="https://ivolive.com/es/privacidad.html">
+<link rel="alternate" hreflang="x-default" href="https://ivolive.com/en/privacy.html">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root {
+  --void: #000000; --card: #0E0F12; --acid: #39FF6A; --violet: #B26BFF;
+  --fg: #F3F3F6; --muted: #9C9FAA; --line: rgba(255,255,255,.09);
+  --display: "Syne", "Arial Black", "Helvetica Neue", sans-serif;
+  --body: "Space Grotesk", "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--void); }
+body { margin: 0; background: var(--void); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--acid); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 780px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-family: var(--display); font-weight: 800; font-size: 16px; letter-spacing: .02em; text-decoration: none; }
+.brand img { width: 36px; height: 36px; filter: drop-shadow(0 0 12px rgba(57,255,106,.6)); }
+.back { color: var(--muted); font-size: 14px; }
+main { padding-block: 48px 64px; }
+.kicker { display: inline-block; color: var(--violet); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+h1 { margin: 12px 0 8px; font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(2rem, 8vw, 3.4rem); line-height: 1; }
+.date { color: var(--muted); font-size: 14px; margin: 0 0 32px; }
+.lede { font-size: 1.12rem; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 8px; margin-top: 18px; }
+h2 { margin: 0 0 10px; font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.15rem; letter-spacing: .01em; color: var(--acid); }
+p, li { color: #D6D7DD; }
+ul { padding-left: 20px; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+section p { margin: 0 0 14px; }
+footer { padding-block: 30px 40px; border-top: 1px solid var(--line); }
+.legal { color: #5F626B; font-size: 11.5px; letter-spacing: .04em; max-width: 72ch; margin: 0; }
+</style>
+<style id="legib">
+p, li, figcaption, .lede { text-wrap: pretty; }
+main.wrap { max-width: 700px; }
+.legal { color: #8A8D96; }
+.legal a { color: #B4B7C0; }
+.rail .scroll { font-size: 11px; color: #9C9FAA; }
+.new-tag { font-size: 11px; }
+.themes figcaption, .collage figcaption { color: #8E919B; }
+.card .no { font-size: 11px; color: #9C9FAA; }
+#rvForm .rv-field textarea::placeholder, #rvForm .rv-field input::placeholder { color: #8E919B; }
+#rvForm .rv-note, #rvForm .rv-count { color: #8E919B; }
+</style>
+<style id="langs">
+.langs { display: inline-flex; gap: 12px; align-items: center; font-size: .92rem; }
+.langs a { color: var(--muted); text-decoration: none; }
+.langs a:hover { color: var(--fg); }
+.langs b { color: var(--acid); font-weight: 700; }
+.bar .langs + .back { margin-left: 18px; }
+@media (max-width: 480px) { .bar .langs + .back { display: none; } }
+.langbar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; padding: 11px 52px 11px 16px; background: #0B1A11; border-bottom: 1px solid rgba(57,255,106,.35); font-size: .95rem; }
+.langbar[hidden] { display: none; }
+.langbar a { padding: 6px 16px; border-radius: 999px; background: var(--acid); color: #04140A; font-weight: 700; text-decoration: none; }
+.langbar button { position: absolute; right: 8px; top: 50%; width: 40px; height: 40px; margin-top: -20px; font: inherit; font-size: 1.3rem; line-height: 1; color: var(--fg); background: none; border: 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="langbar" id="langbar" hidden></div>
+<script>
+(function () {
+  var here = "es", other = {"pt": ["Esta página existe em português.", "Ver em português", "Fechar", "/privacidade.html", "pt-BR"], "en": ["This page is available in English.", "View in English", "Close", "/en/privacy.html", "en"]}, bar = document.getElementById('langbar'), want;
+  function keep(l) { try { localStorage.setItem('ivo-lang', l); } catch (e) {} }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-lang]'); if (a) keep(a.dataset.lang); });
+  try { want = localStorage.getItem('ivo-lang'); } catch (e) {}
+  if (!want) {
+    want = (navigator.language || '').slice(0, 2).toLowerCase();
+    if (want && want !== 'pt' && want !== 'es' && here === 'pt') want = 'en';
+  }
+  var o = other[want];
+  if (!o) return;
+  var t = document.createElement('span'), a = document.createElement('a'), x = document.createElement('button');
+  bar.lang = o[4]; t.textContent = o[0]; a.textContent = o[1]; a.href = o[3]; a.dataset.lang = want;
+  x.type = 'button'; x.textContent = '\u00d7'; x.setAttribute('aria-label', o[2]);
+  x.addEventListener('click', function () { keep(here); bar.hidden = true; });
+  bar.append(t, a, x); bar.hidden = false;
+})();
+</script>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/es/"><img src="/assets/logo.webp" alt="" width="36" height="36">IVO LIVE</a>
+    <span class="langs" aria-label="Language"><a href="/privacidade.html" hreflang="pt" lang="pt-BR" data-lang="pt">PT</a><a href="/en/privacy.html" hreflang="en" lang="en" data-lang="en">EN</a><b>ES</b></span><a class="back" href="/es/">Volver al sitio</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="kicker">// Privacidad</span>
+  <h1>Política de privacidad</h1>
+  <p class="date">Actualizada el 30 de diciembre de 2026 (versión 0.87)</p>
+  <p class="lede">Esta página explica qué pasa con tus datos en el <strong>sitio</strong> de IVO LIVE (esta dirección) y en la <strong>app</strong> IVO LIVE para Android. Funcionan de maneras distintas, por eso cada uno tiene su parte.</p>
+
+  <section>
+    <h2>La app</h2>
+    <p>La app no pide cuenta y, desde la versión 0.84, no muestra ningún anuncio. Desde la versión 0.58 envía <strong>datos anónimos de uso</strong>, que puedes desactivar (mira abajo).</p>
+    <ul>
+      <li><strong>Se queda en tu teléfono:</strong> grabaciones, escenas, configuración y claves de transmisión. Nada de eso se nos envía.</li>
+      <li><strong>Datos anónimos de uso (puedes desactivarlos):</strong> para saber si la app es estable y cómo se usa, la app envía a <strong>Firebase</strong> (Google Analytics y Crashlytics, de Google): cuándo termina un directo, una grabación o un envío de pantalla y cuánto duró, cuadros por segundo, temperatura y uso del procesador en la sesión, la plataforma elegida (por ejemplo, YouTube), la versión de la app, el modelo del teléfono y la versión de Android y, si la app se cierra por un error, el rastro técnico del error. Con eso va un <strong>identificador aleatorio de la instalación</strong>, creado por Firebase, que no dice quién eres. <strong>No</strong> van nombre, e-mail, cuenta, nombre del canal, chat, claves de transmisión, imágenes, sonidos ni lo que transmites, y la app <strong>no usa el ID de publicidad</strong>. Estos datos sirven para mejorar la app y no se venden. Google los guarda por un máximo de 14 meses (los errores, 90 días). Para desactivarlos: Configuración › Acerca de › Enviar datos anónimos de uso. Mira también la <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">privacidad de Firebase</a>.</li>
+      <li><strong>Cambio automático de escena y Enviar › Por app (opcionales):</strong> si activas estas funciones y el <strong>Acceso al uso</strong> de Android, la app puede saber <strong>qué app está abierta en primer plano</strong>, solo durante una grabación, un directo o un envío de pantalla, para cambiar la escena o la calidad, u ocultar las otras apps. No ve nada dentro de las otras apps. La lista de apps que eliges y la app que estaba abierta se quedan solo en tu teléfono: <strong>no</strong> se nos envían ni entran en los datos anónimos de uso. Para desactivarlo: quita IVO LIVE de Configuración de Android › Acceso al uso.</li>
+      <li><strong>VTuber 2D y VTuber 3D (opcionales; el 3D desde la versión 0.83, con el nombre Avatar 3D, y el 2D desde la 0.84):</strong> para mover el personaje con tu cara y tus manos, la app usa la cámara y el micrófono del teléfono. Las imágenes de la cara y de las manos y el sonido se usan en tiempo real <strong>solo en tu aparato</strong>, para dibujar el personaje; no se graban ni se nos envían. Los archivos de personajes y de reconocimiento de las manos se descargan de nuestro sitio (ivolive.com) cuando usas la función.</li>
+      <li><strong>Mostrar mi directo (opcional, desactivado al inicio):</strong> si lo activas en Configuración › Transmisión, mientras tu directo esté al aire la app envía a nuestro servidor (en Cloudflare) el enlace de tu canal, el nombre que elijas, el título del directo y la foto del canal (leída de su página pública), para aparecer en la lista En vivo con IVO LIVE dentro de la app, que ve cualquier persona con la app. Con eso van un código aleatorio de la app y un código revuelto de tu conexión a internet (no la dirección en sí), solo para frenar abusos. En YouTube se revisa la página pública de tu canal para saber si el directo es público: un directo oculto o privado nunca entra en la lista. Tu directo sale de la lista cuando termina. Si no quieres aparecer, deja la opción desactivada.</li>
+      <li><strong>Informe de error:</strong> solo sale si tocas para enviarlo. Desde la versión 0.80 va adjunto a un mensaje tuyo en el chat Hablar con el dev de IVO CREATORS (mira abajo), que solo ven tú y el desarrollador. Sin internet, la app ofrece el e-mail. Las claves de transmisión van ocultas.</li>
+      <li><strong>Anuncios en la app:</strong> desde la versión 0.84 la app no tiene anuncios. Las versiones 0.81 a 0.83 mostraban una franja de Unity Ads en la Comunidad de IVO CREATORS, sin anuncios personalizados y sin el ID de publicidad; al actualizar desaparece y no se envía nada más a Unity.</li>
+      <li><strong>Servicios a los que la app accede cuando usas la función:</strong> la plataforma de tu directo (YouTube, Twitch, Kick u otra que elijas), el chat de Twitch y de YouTube (fuente Chat del directo), las páginas que pongas en una fuente Navegador, la prueba de internet (Cloudflare) y GitHub, para ver si hay una versión nueva. Cada servicio sigue su propia política de privacidad.</li>
+    </ul>
+  </section>
+
+  <section id="google-user-data">
+    <h2>Entrar con YouTube</h2>
+    <p>Esta sección explica cómo la app IVO LIVE para Android trata los datos de usuario de Google que obtiene con la API de datos de YouTube cuando una persona elige <strong>Entrar con YouTube</strong> (opcional; desde la versión 0.82 sirve para cualquier directo en YouTube, antes solo para el directo doble).</p>
+    <ul>
+      <li><strong>Datos a los que accede:</strong> el nombre y el ID del canal de YouTube que elijas y las transmisiones en vivo de ese canal: para listar las programadas (al abrir la configuración del directo y al transmitir) y para crearlas, conectarlas, iniciarlas y terminarlas, y leer su estado, su dirección de envío y su clave de transmisión (al transmitir). El título, la descripción, quién puede verla y la miniatura que elijas en la app se escriben en las transmisiones que la app crea, cuando empiezas el directo o tocas Actualizar en vivo. Permiso solicitado: <code>https://www.googleapis.com/auth/youtube</code>.</li>
+      <li><strong>Uso:</strong> solo para mostrar qué canal está conectado y para crear y manejar tus propios directos. Los datos no se usan para publicidad, no se venden, no se comparten con nadie y no se usan para desarrollar, mejorar ni entrenar modelos generales de IA o de aprendizaje automático.</li>
+      <li><strong>Almacenamiento y protección:</strong> se guardan solo en tu teléfono, en el espacio privado de la app, que otras apps no pueden leer: el permiso de Google (el token de actualización), el nombre y el ID del canal, los ID de las transmisiones que la app usa y el título, la descripción y la miniatura que pusiste. Desde la versión 0.71.2 el permiso solo se guarda cifrado, con AES-256-GCM y una clave no exportable creada dentro de Android Keystore (en el chip de seguridad, si el teléfono tiene uno); si Keystore falla, el permiso no se guarda y la app te pide entrar de nuevo. La app queda fuera de la copia de seguridad en la nube y de la copia de un teléfono a otro. El acceso que se usa en cada directo (cerca de 1 hora) queda solo en la memoria.</li>
+      <li><strong>Transmisión de los datos:</strong> la app habla directamente con Google por HTTPS/TLS. No interviene ningún servidor de IVO LIVE y la app no envía los datos de usuario de Google al desarrollador. El informe de error, que solo sale del teléfono si lo envías, puede llevar mensajes de error de YouTube, pero no el acceso ni los títulos de tus directos.</li>
+      <li><strong>Inicio de sesión:</strong> OAuth 2.0 para apps instaladas con PKCE, en la página del propio Google, en el navegador. La app nunca ve tu contraseña y no lleva ningún secreto incorporado.</li>
+      <li><strong>Informes de error y estadísticas:</strong> el acceso se quita de los informes antes de mostrarlos, y los datos anónimos de uso no incluyen el acceso, el canal ni los directos.</li>
+      <li><strong>Conservación y borrado:</strong> los datos quedan en el teléfono mientras la sesión esté iniciada. Configuración › Transmisión › Salir de YouTube borra del teléfono el permiso, el nombre y el ID del canal, los ID de las transmisiones y la miniatura, y pide a Google que cancele el permiso (sin internet, ese pedido no llega a Google). Desinstalar la app también los borra. Puedes quitar el acceso en cualquier momento en <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+      <li><strong>Políticas:</strong> el uso y la transferencia que IVO LIVE hace de la información recibida de las API de Google cumplen la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de datos del usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado. Al usar Entrar con YouTube aceptas los <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Términos del Servicio de YouTube</a>, y Google trata tus datos según su <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Política de Privacidad</a>.</li>
+      <li><strong>Contacto:</strong> <a href="https://github.com/evilgreenIvo/ivo-live/issues" target="_blank" rel="noopener">github.com/evilgreenIvo/ivo-live/issues</a>.</li>
+    </ul>
+  </section>
+
+  <section id="ivo-creators">
+    <h2>IVO CREATORS</h2>
+    <p>IVO CREATORS (desde la versión 0.80) es la comunidad de la app y el chat privado con el desarrollador. Es opcional y solo se usa si lo abres.</p>
+    <p>Desde la versión 0.83, al abrir la app esta pregunta a nuestro servidor cuántas publicaciones nuevas hay en la comunidad, para mostrar un aviso en la pantalla de inicio, incluso sin cuenta y sin enviar nada tuyo. No pide nombre, e-mail ni teléfono: la app crea un código secreto aleatorio, guardado cifrado en el teléfono (Android Keystore), y tú eliges un apodo. Nuestro servidor (Cloudflare Workers y D1) guarda el apodo, tus publicaciones, comentarios y me gusta, tus mensajes del chat con el desarrollador y los informes de error que adjuntes, la versión de la app, el modelo del teléfono y la versión de Android, la fecha en que se instaló IVO LIVE (para contar los días de uso), la última vez que abriste IVO CREATORS (para mostrar quién está en línea) y las traducciones automáticas de las publicaciones, hechas con Cloudflare Workers AI. Para limitar cuentas falsas, se guarda por 2 días un código revuelto de tu conexión a internet (no la dirección en sí). Cualquier persona con la app ve tu apodo, publicaciones, comentarios, me gusta, si estás en línea, cuántos días usas IVO LIVE y desde cuándo eres miembro. El chat con el desarrollador es privado. Las publicaciones denunciadas se ocultan hasta ser revisadas, y el desarrollador puede borrar contenido y bloquear cuentas que rompan las reglas. Los avisos de me gusta y comentarios se borran a los 90 días. Quien tenga tu código de recuperación entra en tu cuenta: no lo compartas. Para borrar tu cuenta y todo lo que publicó, pídelo en el chat o en <a href="https://github.com/evilgreenIvo/ivo-live/issues" target="_blank" rel="noopener">github.com/evilgreenIvo/ivo-live/issues</a>. Nada de esto se vende, se usa para anuncios ni entra en los datos anónimos de uso.</p>
+    <p>Desde la versión 0.81: una <strong>foto de perfil</strong> opcional (cuentas con 7 días o más), guardada en tamaño pequeño en el servidor hasta que la quites o la cambies, cuando se borra al instante, y visible para cualquiera con la app.</p>
+    <p>Desde la versión 0.84: el modelo de tu teléfono (por ejemplo, Galaxy S23) aparece para todos debajo del apodo; puedes <strong>chatear en privado</strong> con otra persona, solo si ella acepta la solicitud, y solo ustedes dos ven la conversación en la app. Esos mensajes se guardan en nuestro servidor sin cifrado de extremo a extremo, así que no envíes contraseñas ni datos personales por ahí. Si <strong>bloqueas</strong> a alguien, el servidor guarda ese bloqueo, ninguno ve ni habla con el otro, y la persona no recibe aviso.</p>
+    <p>Desde la versión 0.86 la cuenta tiene <strong>nivel</strong>. Para calcular la experiencia (XP), la app envía al servidor, solo de quien tiene cuenta, en qué días se abrió IVO LIVE y cuántos minutos por día pasaste en vivo, editando en IVO CUT o IVO 3D y grabando la pantalla: solo la cantidad de minutos, nunca el contenido. Tu nivel, tu XP, los emblemas, el marco, las plataformas donde dices transmitir y el tema del perfil <strong>son visibles para todos</strong>, y quienes tienen más XP aparecen en la pestaña <strong>Top rank</strong> con apodo y foto; los minutos de cada día no se muestran a nadie en la app. Una <strong>imagen de banner</strong> opcional queda en el servidor hasta que la quites o la cambies, la ve cualquiera con la app, y se oculta hasta ser revisada si varias personas la denuncian.</p>
+    <p>Desde la versión 0.87, si pones los <strong>enlaces de tus redes</strong> en el perfil (opcional), quedan en el servidor hasta que los quites o los cambies, y cualquiera con la app los ve y puede abrir tu página. En la conversación privada, quien envió el mensaje ve si ya fue leído.</p>
+    <p>La app no tiene anuncios desde la versión 0.84; las versiones 0.81 a 0.83 mostraban una franja de Unity Ads no personalizada en la Comunidad, que desaparece al actualizar.</p>
+  </section>
+
+  <section id="restream">
+    <h2>Entrar con Restream</h2>
+    <p>Entrar con Restream (desde la versión 0.82) es opcional. La página del propio Restream pide tu permiso; la app nunca ve tu contraseña. Con él la app lee la lista de tus canales, los directos que creaste en Restream, sus claves de transmisión y, si muestras el chat en pantalla, los mensajes del chat de tus canales. Todo queda solo en tu teléfono, y el permiso se guarda cifrado (Android Keystore). Para completar el acceso y renovar el permiso, este pasa por nuestro servidor (Cloudflare), que no lo guarda: allí solo queda, hasta dos horas, un código revuelto de tu conexión a internet (no la dirección en sí), para frenar abusos. Puedes quitar el acceso en Configuración › Transmisión › Salir de Restream. Lo que Restream y TikTok hacen con tu directo sigue sus propias políticas: <a href="https://restream.io/privacy-policy" target="_blank" rel="noopener">política de privacidad de Restream</a>.</p>
+  </section>
+
+  <section id="ivo-3d">
+    <h2>IVO 3D y recorte de personas</h2>
+    <p>Desde la versión 0.85, la edición en 3D de IVO CUT, la búsqueda de los golpes de la música y el recorte de una persona del fondo se hacen solo en tu teléfono: tus videos, fotos y canciones no se envían. La primera vez que recortas a una persona, la app descarga el archivo que hace el recorte desde Hugging Face (huggingface.co), que en ese momento recibe la dirección de tu conexión, como cualquier sitio que abres. Nada tuyo va con él. Los subtítulos automáticos de IVO CUT descargan su archivo de la misma forma.</p>
+  </section>
+
+  <section id="site-ads">
+    <h2>El sitio, las cookies y los anuncios</h2>
+    <p>Este sitio muestra anuncios de <strong>Google AdSense</strong>.</p>
+    <ul>
+      <li>Google y sus socios usan <strong>cookies</strong> para mostrar anuncios según tus visitas a este y a otros sitios.</li>
+      <li>Con la cookie de publicidad, Google puede mostrar anuncios según tus intereses. Puedes desactivar los anuncios personalizados en la <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configuración de anuncios de Google</a>, o desactivar las cookies de terceros de muchos anunciantes en <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</li>
+      <li>Mira cómo usa Google los datos de los sitios asociados en <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li>
+      <li>Cuando los anuncios estén activos, los visitantes de Europa y del Reino Unido ven una solicitud de consentimiento antes de las cookies de anuncios.</li>
+      <li>El sitio está alojado en <strong>GitHub Pages</strong>, que puede registrar datos técnicos de la visita (como la dirección IP) por seguridad. Mira la <a href="https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">declaración de privacidad de GitHub</a>.</li>
+      <li>Algunas guías tienen un video. Está en el propio sitio y solo empieza a cargar cuando tocas para verlo.</li>
+      <li><strong>Opiniones en el sitio:</strong> si opinas sobre la app al final de la página de inicio, guardamos la nota, el comentario y el nick que escribas (o ninguno, si quedas anónimo), la fecha y un código revuelto de tu conexión a internet (no la dirección en sí), solo para limitar a 3 opiniones por día y frenar abusos. La nota, el comentario y el nick aparecen en el sitio para cualquier persona. No pedimos e-mail ni cuenta. Se guardan en un servidor de Cloudflare. Para borrar la tuya, abre un aviso en <a href="https://github.com/evilgreenIvo/ivo-live/issues" target="_blank" rel="noopener">github.com/evilgreenIvo/ivo-live/issues</a> con el nick y el día.</li>
+      <li>Si eliges un idioma o cierras el aviso de idioma, el sitio guarda solo el idioma elegido, en tu navegador. No se nos envía.</li>
+      <li>Aparte de las opiniones, el sitio no tiene formularios, registro ni estadísticas propias.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Tus derechos</h2>
+    <p>Según la ley brasileña de protección de datos (LGPD, Ley 13.709/2018), puedes pedir información sobre tus datos. La app y el sitio no guardan datos personales con nosotros, aparte de lo que tú mismo publicas o envías: tu opinión en el sitio, tu cuenta de IVO CREATORS (con lo que publicas, conversas y adjuntas en ella) y, mientras tu directo esté al aire, lo que va en la lista En vivo con IVO LIVE. Los datos anónimos de uso no te identifican; para dejar de enviarlos, desactiva la opción en la app (desinstalar la app también borra el identificador). Las solicitudes sobre cookies de anuncios deben ir a Google, por los enlaces de arriba.</p>
+  </section>
+
+  <section>
+    <h2>Contacto y cambios</h2>
+    <p>Dudas sobre privacidad: abre un aviso en <a href="https://github.com/evilgreenIvo/ivo-live/issues" target="_blank" rel="noopener">github.com/evilgreenIvo/ivo-live/issues</a> o mira la <a href="/es/contacto.html">página de contacto</a>. Si esta política cambia, se actualiza la fecha de arriba.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="legal">© IVO LIVE · Hecho en Brasil. <a href="/termos.html">Términos de uso (portugués)</a> · <a href="/es/acerca.html">Acerca de</a> · <a href="/es/contacto.html">Contacto</a></p>
+  </div>
+</footer>
+</body>
+</html>
