@@ -21,3 +21,7 @@ defaults:
       path: "googlee6c0e05a04bb57d2.html"
     values:
       sitemap: false
+# The GitHub page in other languages: only for github.com, never a page of the site.
+exclude:
+  - README.en.md
+  - README.es.md
