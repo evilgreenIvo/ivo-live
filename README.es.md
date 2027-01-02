@@ -21,12 +21,14 @@
 
 ## Novedades
 
-**0.88** (31/12/2026)
-- Directo y grabación más livianos: el motor de video se rehízo y queda más celular para el juego.
-- Los comentarios del directo aparecen al lado de la burbuja, encima del juego.
-- El directo vertical se configura en la tarjeta de calidad del directo.
-- En la comunidad, una insignia rara gratis por día, que puedes intercambiar con otras personas.
+**0.89** (02/01/2027)
+- Directos y grabaciones largas: el sonido ya no se va separando de la imagen con el tiempo.
+- Preparar sin mostrar: edita otra escena mientras el público sigue viendo la que está al aire.
+- IVO CUT: transición Portal, con fotogramas clave, y los efectos Aberración, Estirar y Enfoque.
+- En la comunidad: Inventario, ruleta cada 12 horas y XP doble el fin de semana.
+- Tema Año Nuevo.
 
+**0.88:** motor de video rehecho, más liviano, y los comentarios del directo al lado de la burbuja, encima del juego.<br>
 **0.87:** la IA del micrófono gasta casi la mitad que antes, y el avatar funciona con la cámara trasera.<br>
 **0.85:** IVO 3D, la edición en 3D dentro de IVO CUT.<br>
 **0.84:** VTuber 2D, y el directo que se cae por internet vuelve solo.

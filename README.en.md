@@ -21,12 +21,14 @@
 
 ## What's new
 
-**0.88** (December 31, 2026)
-- Lighter streaming and recording: the video engine was rebuilt, leaving more of the phone for your game.
-- Stream comments show up next to the floating bubble, over the game.
-- The vertical stream is set up in the Stream quality card.
-- In the community, one free rare badge a day, which you can trade with other people.
+**0.89** (January 2, 2027)
+- Long streams and recordings: the sound no longer drifts away from the picture over time.
+- Prepare without showing: edit another scene while the audience keeps seeing the one on air.
+- IVO CUT: Portal transition, with keyframes, and the Aberration, Stretch and Focus effects.
+- In the community: Inventory, a free spin every 12 hours and double XP on weekends.
+- New Year theme.
 
+**0.88:** rebuilt, lighter video engine, and stream comments next to the floating bubble, over the game.<br>
 **0.87:** the microphone AI uses almost half of what it used to, and the avatar works with the rear camera.<br>
 **0.85:** IVO 3D, 3D editing inside IVO CUT.<br>
 **0.84:** 2D VTuber, and a stream dropped by a bad connection comes back by itself.

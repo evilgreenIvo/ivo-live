@@ -21,12 +21,14 @@ O **IVO LIVE** faz no celular o que o OBS faz no PC: você monta cenas com o jog
 
 ## Novidades
 
-**0.88** (31/12/2026)
-- Live e gravação mais leves: o motor de vídeo foi refeito e sobra mais celular para o jogo.
-- Os comentários da live aparecem do lado da bolinha, por cima do jogo.
-- A live em pé é configurada no cartão Qualidade da live.
-- Na comunidade, um emblema raro grátis por dia, que dá para trocar com outras pessoas.
+**0.89** (02/01/2027)
+- Lives e gravações longas: o som não vai mais se afastando da imagem com o tempo.
+- Preparar sem mostrar: edite outra cena enquanto o público vê a que está no ar.
+- IVO CUT: transição Portal, com chaves, e os efeitos Aberração, Esticar e Foco.
+- Na comunidade: Inventário, roleta a cada 12 horas e XP em dobro no fim de semana.
+- Tema Ano Novo.
 
+**0.88:** motor de vídeo refeito, mais leve, e os comentários da live do lado da bolinha, por cima do jogo.<br>
 **0.87:** a IA do microfone gasta quase metade do que gastava, e o avatar funciona com a câmera traseira.<br>
 **0.85:** IVO 3D, a edição em 3D dentro do IVO CUT.<br>
 **0.84:** VTuber 2D, e a live que cai por causa da internet volta sozinha.
