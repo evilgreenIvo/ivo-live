@@ -1,4 +1,4 @@
-<p align="center"><a href="https://ivolive.com/es/"><img src="docs/capa.png" alt="IVO LIVE: app para hacer directos, grabar y editar juegos en Android" width="100%"></a></p>
+<p align="center"><a href="https://ivolive.com/es/"><img src="docs/capa-3d-es.jpg" alt="IVO LIVE: app para hacer directos, grabar y editar juegos en Android" width="100%"></a></p>
 
 <h1 align="center">IVO LIVE: app para hacer directos y grabar juegos en Android</h1>
 

@@ -1,4 +1,4 @@
-<p align="center"><a href="https://ivolive.com/en/"><img src="docs/capa.png" alt="IVO LIVE: live streaming, screen recording and video editing app for Android" width="100%"></a></p>
+<p align="center"><a href="https://ivolive.com/en/"><img src="docs/capa-3d-en.jpg" alt="IVO LIVE: live streaming, screen recording and video editing app for Android" width="100%"></a></p>
 
 <h1 align="center">IVO LIVE: live stream and record games on Android, like OBS</h1>
 
